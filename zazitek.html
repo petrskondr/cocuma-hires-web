@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zážitek — COCUMA HI/RES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111;
+  --cream:#F9F1EA;
+  --paper:#FFFDF6;
+  --orange:#FB6A2C;
+  --deep:#023F49;
+  --blue:#2E7CF6;
+  --rule:#E3DBD2;
+  --muted:#4A4642;
+  --font:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:4vw;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--orange);color:#fff}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+.logo img{width:clamp(150px,13vw,196px)}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--orange)}
+.nav a[aria-current]{color:var(--orange);border-bottom-color:var(--orange)}
+.lang{display:flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.1em;font-weight:700}
+.lang button{background:none;border:0;padding:2px;font:inherit;color:var(--ink);cursor:pointer;opacity:.38;transition:opacity .18s,color .18s}
+.lang button.on{opacity:1}
+.lang button:hover{opacity:1;color:var(--orange)}
+.lang i{font-style:normal;opacity:.3}
+
+/* ---------- opening ---------- */
+.intro{padding:clamp(8px,1.4vw,26px) var(--gut) clamp(40px,5vw,84px)}
+.top{display:grid;grid-template-columns:1fr;align-items:start}
+.top > div{grid-area:1/1;z-index:2;position:relative}
+.top > .shot{grid-area:1/1;z-index:1;width:calc(68% + var(--gut));margin-left:auto}
+.kicker{margin:0 0 .85em;font-size:clamp(10.5px,.84vw,13px);letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--orange)}
+h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,790px)}
+.lede2{font-weight:900;letter-spacing:-.035em;line-height:1.05;margin:clamp(16px,2vw,34px) 0 0;font-size:clamp(28px,4.55vw,74px);max-width:min(92%,1480px)}
+.shot{margin-right:calc(-1 * var(--gut));position:relative}
+.shot img{width:100%;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 56%,rgba(0,0,0,.86) 70%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.16) 94%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0,#000 56%,rgba(0,0,0,.86) 70%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.16) 94%,transparent 100%);
+}
+.rule{display:flex;align-items:center;margin-top:clamp(18px,2.4vw,42px)}
+.rule span{display:block;flex:1;height:1px;background:var(--rule)}
+
+.story{margin-top:clamp(24px,3vw,52px)}
+.story article + article{margin-top:clamp(26px,3.2vw,58px)}
+.story h3{font-size:clamp(17px,2.05vw,32px);margin-bottom:.5em;max-width:26ch}
+.story p{margin:0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.66;color:var(--muted);max-width:74ch}
+
+/* ---------- values ---------- */
+.vals{padding:clamp(42px,5.2vw,88px) var(--gut) clamp(46px,5.6vw,96px)}
+.vals h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(26px,3.2vw,56px)}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,48px);border-top:1px solid var(--rule);padding:clamp(22px,2.6vw,42px) 0 clamp(12px,1.6vw,26px)}
+.row4 h3{font-size:clamp(17px,2.05vw,32px);margin-bottom:.5em}
+.row4 p{margin:0;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.6;color:var(--muted)}
+
+/* ---------- closing ---------- */
+.foot{background:var(--deep);color:#fff;padding:clamp(30px,3.6vw,56px) var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot p{margin:0;font-weight:900;letter-spacing:-.035em;font-size:clamp(24px,3.4vw,54px);max-width:18ch}
+.btn{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,26px);padding:.95em 1.7em;border-radius:999px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(9.5px,.75vw,12px);letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,border-color .18s}
+.btn .ar{font-size:1.3em;line-height:0}
+.btn:hover{transform:translateY(-2px);background:#E85B1E;border-color:#E85B1E}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .row4{grid-template-columns:repeat(2,1fr)}
+  .story p{max-width:none}
+}
+@media (max-width:860px){
+  :root{--gut:20px}
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav ul{order:3;width:100%;gap:16px;flex-wrap:wrap}
+  .top{grid-template-columns:1fr;gap:22px}
+  .top > div,.top > .shot{grid-area:auto;width:auto}
+  .top > .shot{margin-left:calc(-1 * var(--gut))}
+  h1{font-size:30px;max-width:none}
+  .lede2{font-size:30px;max-width:none}
+  .shot{margin-left:calc(-1 * var(--gut))}
+  .row4{grid-template-columns:1fr;gap:22px}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES"></a>
+  <nav><ul>
+    <li><a href="zazitek.html" data-en="Experience" aria-current="page">Zážitek</a></li>
+    <li><a href="proc-hires.html" data-en="Why HI/RES">Proč HI/RES</a></li>
+    <li><a href="value-based-recruitment.html" data-en="Value-based recruitment">Value-based recruitment</a></li>
+    <li><a href="kdo-jsme.html" data-en="Who we are">Kdo jsme</a></li>
+  </ul></nav>
+  <div class="lang">
+    <button type="button" data-lang="cs" class="on">CS</button><i>/</i><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="top">
+    <div>
+      <p class="kicker" data-en="Experience">Zážitek</p>
+      <h1 data-en="People won't remember you or the interview with you">Lidi si nebudou pamatovat vás nebo pohovor s vámi</h1>
+    </div>
+    <figure class="shot"><img src="assets/1241adf1c9e4.webp" alt="Dva muži na lavičce u Vltavy při západu slunce, v pozadí Karlův most a Pražský hrad."></figure>
+  </div>
+
+  <p class="lede2" data-en="They will remember how you made them feel and the experience they took away. The feeling and the emotion stay, even when the results fade.">Budou si pamatovat to, jak se s vámi cítili, a jaký zážitek si odnesli. Pocit a emoce zůstanou, i když výsledky vyblednou.</p>
+
+  <div class="rule" aria-hidden="true"><span></span></div>
+
+  <div class="story">
+    <article>
+      <h3 data-en="Want to build a brand?">Chcete budovat brand?</h3>
+      <p data-en="Want people to remember your company and recognise it when they spot your logo somewhere? Then it helps to know that the impression you leave is shaped by everything you do — your advertising, your careers site, a LinkedIn post, or the way the agency searching for your talent presents you.">Chcete, aby si vaši firmu lidi pamatovali a vzpomněli si na ni, když někde uvidí vaše logo? Tak je dobré vědět, že to, jak na lidi působíte, ovlivňuje vše, co děláte — od reklamy přes kariérní stránky a posty na LinkedInu až po to, jak vás prezentuje agentura, která pro vás hledá talenty.</p>
+    </article>
+    <article>
+      <h3 data-en="Experience is our strongest card">Zážitek je naším hlavním trumfem</h3>
+      <p data-en="We decided that a great experience, for clients and candidates alike, would be our strongest card. Our ace in hand. We want to build long-term relationships that last. We want to be the best executive search partner you've ever had.">My jsme se rozhodli, že skvělý zážitek pro klienty i kandidáty bude naším hlavním trumfem. Naším esem v ruce. Chceme budovat dlouhodobé vztahy, které přetrvávají. Chceme být tím nejlepším partnerem na executive search, kterého jste kdy měli.</p>
+    </article>
+    <article>
+      <h3 data-en="Work that means something">Smysluplná spolupráce</h3>
+      <p data-en="It matters to us that every contact with us — whether it's a first conversation or a long-term engagement — leaves a positive impression and a sense of reliability, trust, good conversation and work that means something.">Je pro nás důležité, aby každý kontakt s námi, ať už je to první rozhovor nebo dlouhodobá spolupráce, zanechal pozitivní dojem a pocit spolehlivosti, důvěry, dobré konverzace a smysluplné spolupráce.</p>
+    </article>
+  </div>
+</section>
+
+<section class="vals">
+  <p class="kicker" data-en="These are">Tady jsou</p>
+  <h2 data-en="our values, the ones that frame how we work together.">naše hodnoty, které naší spolupráci rámují.</h2>
+
+  <div class="row4">
+    <article>
+      <h3 data-en="Understanding">Porozumění</h3>
+      <p data-en="We have two ears and one mouth, and we know how decisive a moment we're working on — for companies and for candidates.">Máme dvě uši a jednu pusu a uvědomujeme si, na jak důležitém momentu pro firmy i uchazeče pracujeme.</p>
+    </article>
+    <article>
+      <h3 data-en="Partnership">Partnerství</h3>
+      <p data-en="We value mutual trust and long-term partnership. Together we build a relationship founded above all on honesty.">Vážíme si vzájemné důvěry a dlouhodobého partnerství. Společně budujeme vztah založený hlavně na upřímnosti.</p>
+    </article>
+    <article>
+      <h3 data-en="Respect">Respekt</h3>
+      <p data-en="We respect everyone around us, because we stand between a company's success and a candidate's effort.">Vážíme si všech kolem sebe, protože my jsme prostředníkem mezi úspěchem firmy a úsilím kandidátů.</p>
+    </article>
+    <article>
+      <h3 data-en="Flexibility">Flexibilita</h3>
+      <p data-en="We adapt to reality, to the brief and to what's needed. Together we shape a solution that makes sense and delivers.">Přizpůsobujeme se realitě, zadání a potřebám. Spolu tvoříme řešení, které bude dávat smysl a přinese výsledky.</p>
+    </article>
+  </div>
+
+  <div class="row4">
+    <article>
+      <h3 data-en="We play fair">We play-fair</h3>
+      <p data-en="In every situation. On this market we build a personal brand grounded in our own values. Honesty and openness are common to all of us.">Za každých okolností. Na trhu si budujeme svou osobní značku postavenou na našich osobních hodnotách. Čestnost a otevřenost je pro nás všechny společná.</p>
+    </article>
+    <article>
+      <h3 data-en="Authenticity">Autenticita</h3>
+      <p data-en="Being who we are and showing what's real. Not selling polished marketing, but a reality we can stand behind. We show companies and candidates as they are.">Být kým jsme, ukázat to, co je realita. Nesnažit se prodávat naleštěný marketing, ale realitu, za kterou se umíme postavit. Ukazujeme firmy i kandidáty takové, jací jsou.</p>
+    </article>
+    <article>
+      <h3 data-en="Collaboration">Spolupráce</h3>
+      <p data-en="We're with you at every step. From the first conversation to onboarding. From the brief to the finished project. Working side by side comes naturally to us.">Jsme s vámi na každém kroku cesty. Od prvního rozhovoru až po onboarding. Od zadání až po dokončení projektu. Spolupráce bok po boku je pro nás přirozená.</p>
+    </article>
+    <article>
+      <h3 data-en="We enjoy it">Baví nás to</h3>
+      <p data-en="And we'd like you to enjoy it too. It is work, but we don't want to lose ourselves in it or give up the chance to have some fun. We're people, and we work with people.">A rádi bychom, aby to bavilo i vás. Je to sice práce, ale u toho prostě nechceme ztratit sami sebe a možnost užít si trochu srandy. Jsme lidi a děláme s lidmi.</p>
+    </article>
+  </div>
+</section>
+
+<section class="foot">
+  <p data-en="Let's make it an experience worth remembering.">Pojďme z toho udělat zážitek, na který se vzpomíná.</p>
+  <a class="btn" href="mailto:skondr@cocuma.cz" data-en="Let's start working together">Začneme spolupráci<span class="ar" aria-hidden="true">&rarr;</span></a>
+</section>
+
+<script>
+(function(){
+  var swap = [].slice.call(document.querySelectorAll('[data-en]'));
+  swap.forEach(function(el){ el.dataset.cs = el.innerHTML; });
+  function setLang(l){
+    document.documentElement.lang = l;
+    swap.forEach(function(el){
+      var t = l === 'en' ? el.dataset.en : el.dataset.cs;
+      if (el.classList.contains('btn')) t = t + '<span class="ar" aria-hidden="true">→</span>';
+      el.innerHTML = t;
+    });
+    [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+      b.classList.toggle('on', b.dataset.lang === l);
+    });
+  }
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+})();
+</script>
+</body>
+</html>

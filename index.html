@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COCUMA HI/RES — We work in high resolution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0B;
+  --clay:#6B4A38;
+  --line:#E2DCD6;
+  --pin-line:#B9AEA6;
+  --blue:#298BF8;
+  --font:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:auto}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:28px 3.4vw}
+.logo{display:block;line-height:0}
+.logo img{width:clamp(178px,18.5vw,264px);height:auto;display:block}
+.nav>nav{margin-left:auto;padding-right:clamp(14px,1.6vw,26px)}
+.nav ul{display:flex;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0;padding:0;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.nav ul.on{opacity:1;transform:none;pointer-events:auto}
+.nav a{
+  color:var(--ink);text-decoration:none;font-weight:700;
+  font-size:clamp(10.5px,.86vw,12.5px);letter-spacing:.13em;text-transform:uppercase;
+  padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;
+}
+.nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.lang{display:flex;align-items:center;gap:6px}
+.lang button{
+  background:none;border:0;padding:2px 0;cursor:pointer;font:inherit;color:var(--ink);
+  font-weight:700;font-size:clamp(10.5px,.86vw,12.5px);letter-spacing:.13em;
+  opacity:.38;transition:opacity .2s ease,color .2s ease;
+}
+.lang button.on{opacity:1}
+.lang button:hover{opacity:1;color:var(--blue)}
+.lang i{font-style:normal;opacity:.28;font-size:11px}
+.lang button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+body.v-b .ghost{left:-30%;right:auto;width:130%}
+body.v-c .ghost{left:-30%;right:auto;width:130%}
+body.v-d .ghost{left:-20%;right:auto;width:80%;height:46vh}
+body.v-d .pin.skills    {right:auto;left:calc(99vw - 60.5vh);top:23vh;--len:28px}
+body.v-d .pin.motivation{right:auto;left:calc(99vw - 64.6vh);top:32vh;--len:14px}
+body.v-d .pin.values    {left:auto;right:calc(1vw + 8.6vh);top:22.5vh;--len:26px}
+body.v-d .pin.culture   {left:auto;right:calc(1vw + 5.5vh);top:27vh;--len:30px}
+body.v-d .pin.ambition  {left:auto;right:calc(1vw + 3.9vh);top:31.5vh;--len:26px}
+body.v-c .pin.r{flex-direction:row-reverse}
+body.v-c .pin.values    {left:auto;right:calc(1vw + 16.4vh);top:22vh;--len:26px}
+body.v-c .pin.culture   {left:auto;right:calc(1vw + 13.3vh);top:28vh;--len:30px}
+body.v-c .pin.ambition  {left:auto;right:calc(1vw + 12.5vh);top:34vh;--len:26px;flex-direction:row-reverse}
+body.v-c .pin.skills    {right:auto;left:calc(99vw - 66.3vh);top:32vh;--len:30px}
+body.v-c .pin.motivation{right:auto;left:calc(99vw - 66.7vh);top:40vh;--len:16px}
+body.v-b .pin.skills    {right:auto;left:calc(99vw - 55.5vh);top:29vh;--len:18px}
+body.v-b .pin.motivation{right:auto;left:calc(99vw - 57.1vh);top:41vh;--len:16px}
+body.v-b .pin.values    {left:auto;right:calc(1vw + 8.6vh);top:27vh;--len:26px}
+body.v-b .pin.culture   {left:auto;right:calc(1vw + 5.5vh);top:34vh;--len:30px}
+body.v-b .pin.ambition  {left:auto;right:calc(1vw + 5.5vh);top:41vh;--len:26px}
+html[lang="cs"] h1 .l2{font-size:clamp(32px,5.2vw,80px)}
+html[lang="cs"] .sub{white-space:normal;max-width:46vw}
+
+/* ---------- scroll stage: short travel, one reveal per step ---------- */
+.scrolly{position:relative;height:calc(100vh + 800px)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* ---------- image ---------- */
+.visual{position:absolute;bottom:-8vh;right:1vw;height:100vh;width:78vh;z-index:2;pointer-events:none}
+.ghost{position:absolute;left:0;right:0;bottom:0;height:52vh;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.ghost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:0;mix-blend-mode:multiply;will-change:opacity}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom right;opacity:0;will-change:opacity}
+
+/* ---------- copy ---------- */
+.copy{position:absolute;left:3.7vw;top:17vh;z-index:3;width:min(78%,1100px)}
+
+h1{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.02}
+h1 .l1{display:block;font-size:clamp(30px,4.6vw,70px)}
+h1 .l2{display:block;font-size:clamp(36px,5.9vw,90px);margin-top:.04em}
+
+.cue{position:relative;height:1.5em;margin-top:1.35em}
+.cue span{position:absolute;left:0;top:0;font-size:clamp(10px,.83vw,12.5px);letter-spacing:.14em;text-transform:uppercase;color:#C6BEB8;white-space:nowrap;opacity:0;transition:opacity .45s ease}
+.cue span.on{opacity:1}
+
+.slot{opacity:0;transform:translateY(9px);transition:opacity .5s ease,transform .5s ease}
+.slot.on{opacity:1;transform:none}
+
+.sub{margin:0;color:var(--clay);font-weight:800;line-height:1.2;letter-spacing:-.012em;font-size:clamp(15px,1.86vw,28px);white-space:nowrap}
+.sub.two{margin-top:.12em}
+
+.lede{margin:1.25em 0 0;min-height:6.5em;max-width:46ch;font-size:clamp(13px,1.1vw,17px);line-height:1.6;color:#1F1F1F}
+
+.cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:1.55em}
+.btn{
+  display:inline-flex;align-items:center;gap:22px;padding:15px 30px;border-radius:999px;
+  border:1px solid var(--ink);text-decoration:none;font-weight:600;
+  font-size:clamp(11px,.95vw,13.5px);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+  transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.outline{border-color:var(--blue);color:var(--blue)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid:hover{background:#242424}
+.btn.outline:hover{background:var(--blue);color:#fff}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.finale{
+  margin-top:1.9em;padding-top:1.05em;border-top:1px solid var(--line);
+  font-size:clamp(19px,2.55vw,40px);font-weight:900;letter-spacing:-.035em;
+  line-height:1.05;max-width:17ch;
+}
+
+/* ---------- pins ---------- */
+.pin{position:absolute;z-index:4;display:flex;align-items:center;opacity:0;transition:opacity .45s ease}
+.pin .tag{background:#fff;border:none;border-radius:999px;padding:6px 13px 5px;font-size:clamp(8px,.68vw,10.5px);letter-spacing:.12em;font-weight:800;text-transform:uppercase;white-space:nowrap;box-shadow:0 1px 10px rgba(0,0,0,.05)}
+.pin .leader{height:1px;background:var(--pin-line);width:0;transition:width .55s ease .06s}
+.pin .dot{width:5px;height:5px;border-radius:50%;background:#fff;flex:none}
+.pin.on{opacity:1}
+.pin{transform-origin:left center;will-change:transform}
+.pin.on .leader{width:var(--len)}
+.pin.l{flex-direction:row}
+.pin.r{flex-direction:row-reverse}
+.pin.skills{left:calc(99vw - 57.7vh);top:36vh;--len:34px}
+.pin.motivation{left:calc(99vw - 63.6vh);top:45vh;--len:26px}
+.pin.values{right:calc(1vw + 9.4vh);top:24vh;--len:36px}
+.pin.culture{right:calc(1vw + 3.1vh);top:37vh;--len:52px}
+.pin.ambition{right:calc(1vw + 7.8vh);top:50vh;--len:34px}
+
+/* ---------- short viewports ---------- */
+@media (max-height:880px){
+  .copy{top:14vh}
+  h1 .l1{font-size:clamp(28px,3.9vw,54px)}
+  h1 .l2{font-size:clamp(32px,5vw,70px)}
+  .cue{margin-top:1em;height:1.3em}
+  .sub{font-size:clamp(14px,1.62vw,23px)}
+  .lede{margin-top:.95em;min-height:6em;font-size:clamp(12px,1vw,15px)}
+  .btn{padding:12px 17px}
+  .finale{margin-top:1.2em;padding-top:.75em;font-size:clamp(17px,2.1vw,31px)}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .pin{display:none}
+  .nav{padding:16px 20px}
+  .logo img{width:150px}
+  .nav ul{display:none}
+  .scrolly{height:calc(100vh + 700px)}
+  .visual{right:-2vw;bottom:-3vh;height:46vh;width:36vh}
+  .ghost{height:34vh}
+  .copy{left:20px;right:20px;width:auto;top:11vh}
+  h1 .l1{font-size:8.4vw}
+  h1 .l2{font-size:11.6vw}
+  .sub{white-space:normal;font-size:4.2vw}
+  .lede{min-height:8.5em;font-size:14px}
+  .btn{padding:12px 15px;gap:14px}
+  .finale{font-size:6vw;max-width:none;margin-top:1.1em}
+  .pin .leader,.pin .dot{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* --- czech copy: fitted to the artwork at runtime, see fitCopy() --- */
+html[lang="cs"] .sub{max-width:none}
+html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
+@media (max-width:860px){ .copy{left:20px;right:20px;width:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES — We hire into culture and values"></a>
+  <nav><ul id="menu">
+    <li><a href="zazitek.html" data-cs="Zážitek">Experience</a></li>
+    <li><a href="proc-hires.html" data-cs="Proč HI/RES">Why HI/RES</a></li>
+    <li><a href="value-based-recruitment.html" data-cs="Value based recruitment">Value-based recruitment</a></li>
+    <li><a href="kdo-jsme.html" data-cs="Kdo jsme">Who we are</a></li>
+  </ul></nav>
+  <div class="lang" id="lang">
+    <button type="button" data-lang="cs">CS</button><i>/</i><button type="button" data-lang="en" class="on">EN</button>
+  </div>
+</header>
+
+<section class="scrolly" id="scrolly">
+  <div class="stage">
+
+    <div class="ghost" aria-hidden="true">
+      <img id="gh0" data-a="assets/6659b232f15f.webp" data-b="assets/1f147c013aab.webp" data-c="assets/253d27ad9f96.webp" data-d="assets/4e02c7aa223e.webp" src="assets/6659b232f15f.webp" alt=""><img id="gh1" data-a="assets/f598b9bdba7a.webp" data-b="assets/da50ee205a0d.webp" data-c="assets/0561ff7f3d72.webp" data-d="assets/bb661df26545.webp" src="assets/f598b9bdba7a.webp" alt="">
+      <img id="gh2" data-a="assets/68022e807d40.webp" data-b="assets/7b569db10143.webp" data-c="assets/3317a25d24d0.webp" data-d="assets/d6ae5ee8e5a1.webp" src="assets/68022e807d40.webp" alt=""><img id="gh3" data-a="assets/e4e345ab9629.webp" data-b="assets/063698d25998.webp" data-c="assets/28ca5c246023.webp" data-d="assets/815870c5d35f.webp" src="assets/e4e345ab9629.webp" alt="">
+    </div>
+    <div class="visual">
+      <img id="img0" data-a="assets/4a3e0db5945d.webp" data-b="assets/e5a672af2a3b.webp" data-c="assets/17f1b65adbc3.webp" data-d="assets/1e081524cdb9.webp" src="assets/4a3e0db5945d.webp" alt="Candidate portrait, lowest resolution">
+      <img id="img1" data-a="assets/b81bf5dbb628.webp" data-b="assets/f68d5eec3da5.webp" data-c="assets/95c6fccf8b9b.webp" data-d="assets/0a6f0490789a.webp" src="assets/b81bf5dbb628.webp" alt="Candidate portrait, sharper">
+      <img id="img2" data-a="assets/f7ff223a791c.webp" data-b="assets/c7c070ccd242.webp" data-c="assets/242862fe8643.webp" data-d="assets/b711438da2bc.webp" src="assets/f7ff223a791c.webp" alt="Candidate portrait, sharper still">
+      <img id="img3" data-a="assets/81f52881df23.webp" data-b="assets/a400cc3444c6.webp" data-c="assets/de06d95199d9.webp" data-d="assets/a6da27dce647.webp" src="assets/81f52881df23.webp" alt="Candidate portrait, full resolution">
+    </div>
+
+    <div class="copy">
+      <h1><span class="l1" data-cs="PRACUJEME VE">WE WORK IN</span><span class="l2" data-cs="VYSOKÉM ROZLIŠENÍ.">HIGH RESOLUTION.</span></h1>
+
+      <div class="cue">
+        <span id="cue0" data-cs="Scrollujte dolů a poznejte, jak pracujeme">Scroll down to discover our services &amp; approach</span>
+        <span id="cue1" data-cs="Scrollujte dál — tady se díváme blíž">Scroll further for exceptional care and focus</span>
+      </div>
+
+      <p class="sub slot" data-at="1" data-cs="VIDÍME SHODU, KTEROU OSTATNÍ PŘEHLÉDNOU">TO SEE THE FIT THAT OTHERS MISS</p>
+      <p class="sub two slot" data-at="2" data-cs="A NAJDEME PARŤÁKA, KTERÝ K VÁM SEDNE">AND FIND THE BEST-FIT TEAM-MATE</p>
+
+      <p class="lede slot" data-at="3" data-cs="Executive search, který nekončí u dovedností a životopisu.&lt;br&gt;Díváme se blíž na kulturu, hodnoty, motivaci a dlouhodobý soulad s osobností firmy, jejími ambicemi a strategií.">Executive search beyond skills and CVs.<br>
+      We look closer at culture, values, motivation and long-term fit with company personality, ambitions and strategy.</p>
+
+      <div class="cta slot" data-at="4">
+        <a class="btn solid" href="jak-pracujeme.html" data-cs="Jak pracujeme">How we work<span>→</span></a>
+        <a class="btn outline" href="mailto:skondr@cocuma.cz" data-cs="Ozvěte se nám">Get in touch<span>→</span></a>
+      </div>
+
+      <p class="finale slot" data-at="4" data-cs="Každý nábor je rozhodnutí o firemní kultuře.">Every hire is a culture decision.</p>
+    </div>
+
+    <div class="pin l skills"     data-at="1"><div class="tag" data-cs="Dovednosti">Skills</div><div class="leader"></div><div class="dot"></div></div>
+    <div class="pin l motivation" data-at="1"><div class="tag" data-cs="Motivace">Motivation</div><div class="leader"></div><div class="dot"></div></div>
+    <div class="pin r values"     data-at="2"><div class="tag" data-cs="Hodnoty">Values</div><div class="leader"></div><div class="dot"></div></div>
+    <div class="pin r culture"    data-at="2"><div class="tag" data-cs="Kultura">Culture</div><div class="leader"></div><div class="dot"></div></div>
+    <div class="pin r ambition"   data-at="3"><div class="tag" data-cs="Ambice">Ambition</div><div class="leader"></div><div class="dot"></div></div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var scrolly=document.getElementById('scrolly');
+  var imgs=[0,1,2,3].map(function(i){return document.getElementById('img'+i);});
+  var ghs=[0,1,2,3].map(function(i){return document.getElementById('gh'+i);});
+  var slots=[].slice.call(document.querySelectorAll('.slot,.pin'));
+  var pinEls=[].slice.call(document.querySelectorAll('.pin'));
+  function setOrigins(){
+    pinEls.forEach(function(el){
+      el.style.transformOrigin = getComputedStyle(el).right !== 'auto' ? 'right center' : 'left center';
+    });
+  }
+  setOrigins();
+  window.addEventListener('resize', setOrigins);
+  var cue0=document.getElementById('cue0'), cue1=document.getElementById('cue1');
+  var menu=document.getElementById('menu');
+  var STEPS=4;                       // 5 states: 0 … 4
+  var ticking=false;
+
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+  function render(){
+    ticking=false;
+    var travel=scrolly.offsetHeight-window.innerHeight;
+    var p=clamp(-scrolly.getBoundingClientRect().top/travel,0,1);
+    var t=p*STEPS;                   // 0 → 4
+
+    // four resolutions resolved by step 3, full sharpness held after that
+    var x=clamp(t/3,0,1); var pos=3*(1-(1-x)*(1-x));   // ease-out: quick off the mark, settles into the last stage
+    for(var i=0;i<4;i++){ var w=clamp(1-Math.abs(pos-i),0,1); imgs[i].style.opacity=w; ghs[i].style.opacity=w; }
+
+    var stage=clamp(Math.round(t-0.18),0,STEPS);
+    slots.forEach(function(el){ el.classList.toggle('on', stage>=+el.dataset.at); });
+
+    // each marker drops in at 300 % and settles to its real size as the scroll runs on
+    pinEls.forEach(function(el){
+      var at = +el.dataset.at, start = at - 0.32;
+      var u = clamp((t - start) / 0.75, 0, 1);
+      var eased = 1 - (1 - u) * (1 - u);
+      el.style.transform = 'scale(' + (3 - 2 * eased).toFixed(3) + ')';
+    });
+    cue0.classList.toggle('on', stage===0);
+    cue1.classList.toggle('on', stage===1||stage===2);
+    menu.classList.toggle('on', stage>=3);
+  }
+
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(render); } }
+  // the sequence plays itself; the wheel only pushes it along faster
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SPEED = 74, boost = 0, pausedUntil = 0, last = 0;
+  function endY(){ return scrolly.offsetTop + scrolly.offsetHeight - window.innerHeight; }
+  function tick(now){
+    requestAnimationFrame(tick);
+    if (!last) { last = now; return; }
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (reduce || now < 550 || now < pausedUntil) return;
+    boost *= Math.pow(0.12, dt);
+    if (window.scrollY < endY() - 1) window.scrollBy(0, SPEED * (1 + boost) * dt);
+  }
+  requestAnimationFrame(tick);
+  window.addEventListener('wheel', function(e){
+    if (e.deltaY > 0) boost = Math.min(boost + Math.abs(e.deltaY) / 90, 9);
+    else pausedUntil = performance.now() + 2500;
+  }, {passive:true});
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') pausedUntil = performance.now() + 2500;
+  });
+  window.addEventListener('touchstart', function(){ pausedUntil = performance.now() + 1800; }, {passive:true});
+
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  render();
+
+  var variant;
+  try {
+    if (localStorage.getItem('hires-seen')) {
+      variant = ['a','b','c','d'][Math.floor(Math.random()*4)];
+    } else {
+      variant = 'b';
+      localStorage.setItem('hires-seen', '1');
+    }
+  } catch (e) { variant = 'b'; }
+  document.body.classList.add('v-' + variant);
+  [].slice.call(document.querySelectorAll('img[data-a]')).forEach(function(im){
+    im.src = im.dataset[variant];
+  });
+
+  var swap=[].slice.call(document.querySelectorAll('[data-cs]'));
+  swap.forEach(function(el){ el.dataset.en = el.classList.contains('btn') ? el.textContent.replace(/→/g,'').trim() : el.innerHTML; });
+  function setLang(l){
+    document.documentElement.lang=l;
+    swap.forEach(function(el){
+      var t = l==='cs' ? el.dataset.cs : el.dataset.en;
+      if(el.classList.contains('btn')) t = t + '<span>\u2192</span>';
+      el.innerHTML = t;
+    });
+    [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+      b.classList.toggle('on', b.dataset.lang===l);
+    });
+  }
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+  setLang('cs');
+
+  function fitCopy(){
+    var copy = document.querySelector('.copy');
+    if (!copy) return;
+    copy.style.width = '';
+    if (window.innerWidth <= 860) return;
+    var edge = Infinity;
+    [].slice.call(document.querySelectorAll('.pin')).forEach(function(p){
+      edge = Math.min(edge, p.offsetLeft);        // offsetLeft ignores the drop-in scale
+    });
+    if (!isFinite(edge)) return;
+    copy.style.width = Math.max(300, edge - 26 - copy.offsetLeft) + 'px';
+  }
+  fitCopy();
+  window.addEventListener('resize', fitCopy);
+
+})();
+</script>
+</body>
+</html>

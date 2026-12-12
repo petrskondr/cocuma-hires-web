@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proč HI/RES — COCUMA HI/RES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111;
+  --cream:#F9F1EA;
+  --paper:#FFFDF6;
+  --orange:#FB6A2C;
+  --deep:#023F49;
+  --blue:#2E7CF6;
+  --rule:#E3DBD2;
+  --muted:#4A4642;
+  --font:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:4vw;
+  --tile:208px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--orange);color:#fff}
+
+/* every headline runs at the heaviest weight, magazine scale */
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+.logo img{width:clamp(150px,13vw,196px)}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--orange)}
+.nav a[aria-current]{color:var(--orange);border-bottom-color:var(--orange)}
+.lang{display:flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.1em;font-weight:700}
+.lang button{background:none;border:0;padding:2px;font:inherit;color:var(--ink);cursor:pointer;opacity:.38;transition:opacity .18s,color .18s}
+.lang button.on{opacity:1}
+.lang button:hover{opacity:1;color:var(--orange)}
+.lang i{font-style:normal;opacity:.3}
+
+/* ---------- hero ---------- */
+.hero{position:relative}
+.stage{position:relative}
+.stage > img{width:100%}
+.hero .copy{position:absolute;left:0;top:0;width:100%;padding:clamp(14px,2.6vw,40px) var(--gut) 0;z-index:3}
+.hero .inner{max-width:min(74%,1060px)}
+.bar{width:clamp(56px,5.4vw,96px);height:clamp(4px,.42vw,7px);background:#141414;margin:0 0 clamp(12px,1.9vw,30px)}
+h1{font-size:clamp(26px,4.05vw,60px)}
+.hero p{margin:clamp(11px,1.3vw,20px) 0 0;font-size:clamp(11.5px,.92vw,15.5px);line-height:1.52;max-width:62ch;font-weight:500;color:#2B2724}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(13px,1.6vw,26px)}
+.btn{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,26px);padding:.95em 1.7em;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:800;font-size:clamp(9.5px,.75vw,12px);letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,color .18s,border-color .18s}
+.btn .ar{font-size:1.3em;line-height:0}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#2C2C2C}
+.btn.line{border-color:var(--blue);color:var(--blue)}
+.btn.line:hover{background:var(--blue);color:#fff}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.orange:hover{background:#E85B1E;border-color:#E85B1E}
+.btn:hover{transform:translateY(-2px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.legend{display:none}
+
+/* ---------- the question ---------- */
+.band{background:var(--paper);padding:clamp(40px,5vw,86px) var(--gut)}
+.ask{font-size:clamp(26px,4.15vw,66px);max-width:none}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,76px);margin-top:clamp(26px,3.2vw,56px)}
+.answers > div + div{border-left:1px solid var(--rule);padding-left:clamp(26px,4vw,76px)}
+.answers h3{margin:0 0 .55em;font-size:clamp(16px,1.55vw,25px);letter-spacing:-.025em}
+.answers p{margin:0;font-size:clamp(12.5px,1vw,16px);line-height:1.6;color:var(--muted);max-width:50ch;font-weight:500}
+.answers p.accent{color:var(--orange);font-weight:600}
+
+/* ---------- six dimensions ---------- */
+.dims{background:var(--paper);padding:0 var(--gut) clamp(40px,5vw,80px)}
+.kicker{margin:0 0 .7em;font-size:clamp(10px,.8vw,12.5px);letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--orange)}
+.dims h2{margin:0 0 clamp(24px,3vw,50px);font-size:clamp(24px,3.5vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.1vw,20px)}
+.card figure{margin:0 0 clamp(10px,1.1vw,16px)}
+.card img{width:100%;max-width:var(--tile);border-radius:10px}
+.card h3{margin:0 0 .45em;font-size:clamp(14px,1.35vw,23px);letter-spacing:-.028em}
+.card p{margin:0;font-size:clamp(10.5px,.8vw,13.5px);line-height:1.45;color:var(--muted);font-weight:500}
+
+/* ---------- resolution ---------- */
+.res{background:var(--paper);padding:0 var(--gut) clamp(46px,5.6vw,92px)}
+.res .grid{display:grid;grid-template-columns:1.08fr auto 1.1fr;gap:clamp(20px,3vw,54px);align-items:start;border-top:1px solid var(--rule);padding-top:clamp(28px,3.2vw,56px)}
+.res h2{margin:0 0 .55em;font-size:clamp(22px,2.5vw,40px)}
+.res .hi h2{color:var(--deep)}
+.res p{margin:0 0 1em;font-size:clamp(12px,.95vw,15.5px);line-height:1.6;color:var(--muted);max-width:50ch;font-weight:500}
+.res p:last-child{margin:0}
+.res .hi{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,54px)}
+.compare{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,22px);padding-top:clamp(6px,1vw,18px)}
+.compare figure{margin:0;text-align:center;width:clamp(96px,8.6vw,130px)}
+.compare img{border-radius:9px;width:100%}
+.compare figcaption{margin-top:10px;font-weight:900;font-size:clamp(10px,.8vw,13px);letter-spacing:-.02em}
+.compare .ar{font-size:clamp(16px,1.5vw,24px);margin-top:clamp(16px,2.2vw,36px)}
+
+/* ---------- closing ---------- */
+.foot{background:var(--deep);color:#fff;padding:clamp(30px,3.6vw,56px) var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot p{margin:0;font-weight:900;letter-spacing:-.035em;font-size:clamp(26px,3.6vw,58px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(3,1fr);gap:18px}
+  .res .grid{grid-template-columns:1fr;gap:26px}
+  .res .hi{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:26px}
+}
+@media (max-width:860px){
+  :root{--gut:20px}
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav ul{order:3;width:100%;gap:16px;flex-wrap:wrap}
+  .hero{display:flex;flex-direction:column-reverse}
+  .hero .copy{position:static;padding:24px var(--gut) 28px;background:var(--cream)}
+  .hero .inner{max-width:none}
+  h1{font-size:34px}
+  .hero p{font-size:14.5px;max-width:none}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:16px var(--gut) 20px;background:var(--deep);color:#fff;margin:0;list-style:none}
+  .legend li{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+  .legend li.up{color:var(--orange)}
+  .ask{font-size:30px}
+  .answers{grid-template-columns:1fr;gap:22px}
+  .answers > div + div{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){ .cards{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES"></a>
+  <nav><ul>
+    <li><a href="zazitek.html" data-en="Experience">Zážitek</a></li>
+    <li><a href="proc-hires.html" data-en="Why HI/RES" aria-current="page">Proč HI/RES</a></li>
+    <li><a href="value-based-recruitment.html" data-en="Value-based recruitment">Value-based recruitment</a></li>
+    <li><a href="kdo-jsme.html" data-en="Who we are">Kdo jsme</a></li>
+  </ul></nav>
+  <div class="lang">
+    <button type="button" data-lang="cs" class="on">CS</button><i>/</i><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="stage">
+    <img src="assets/0d3af942b32f.webp" alt="Ledovec: nad hladinou je vidět jen jeho špička, pod hladinou je jeho podstatná část.">
+  </div>
+
+  <div class="copy">
+    <div class="inner">
+      <div class="bar" aria-hidden="true"></div>
+      <h1 data-en="Looking at the surface isn't enough. We go for depth.">Dívat se jen po povrchu nám nestačí, my hledáme hloubku.</h1>
+      <p data-en="When you decide only by what shows on the surface, you miss what matters most: whether someone fits your culture, whether you'll enjoy spending time together, and whether your values and attitudes line up.">Když se rozhodujete jen podle toho, co vidíte na povrchu, unikne vám to nejdůležitější, jestli to bude fit do vaší kultury, jestli vás bude bavit spolu trávit čas a jestli se shodují vaše vnitřní postoje a hodnoty.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:skondr@cocuma.cz" data-en="Work with us">Spolupracujte s námi<span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn line" href="#" data-en="How we work">Jak pracujeme<span class="ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ul class="legend">
+  <li class="up" data-en="CV">CV</li><li class="up" data-en="Skills">Skills</li>
+  <li class="up" data-en="Experience">Praxe</li><li class="up" data-en="Role">Role</li>
+  <li data-en="Values">Hodnoty</li><li data-en="Ambition">Ambice</li>
+  <li data-en="Motivation">Motivace</li><li data-en="Relationships">Vztahy</li>
+  <li data-en="Culture">Kultura</li><li data-en="Long-term fit">Dlouhodobý fit</li>
+</ul>
+
+<section class="band">
+  <h2 class="ask" data-en="Do your candidates tick every box in the ad and still feel wrong? Do agencies offer you everything you asked for and none of it excites you?">Máte pocit, že vaši kandidáti splňují všechny odrážky v inzerátu, ale nějak to není ono? Máte pocit, že firmy vám nabízí vše, o co jste žádali, ale nijak vás to nenadchlo?</h2>
+  <div class="answers">
+    <div>
+      <h3 data-en="That's because you're missing depth.">To protože vám chybí hloubka.</h3>
+      <p class="accent" data-en="16 million colours — where emotions, ambitions, relationships and shared values live.">16 milionů barev, kde jsou emoce, ambice, vztahy a společné hodnoty.</p>
+    </div>
+    <div>
+      <h3 data-en="Find the detail that doesn't show at first glance.">Objevte detaily, které nejsou vidět na první pohled.</h3>
+      <p data-en="Work with us and we'll surface the detail that gives you the depth you need — and makes the decision easier.">Spolupracujte s námi a objevte detaily, které vám potřebnou hloubku ukáží a rozhodování vám usnadní.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dims">
+  <p class="kicker" data-en="The COCUMA HI/RES approach">COCUMA HI/RES přístup</p>
+  <h2 data-en="We look at recruitment across 6 dimensions.">Díváme se na recruitment z 6 dimenzí.</h2>
+  <div class="cards">
+    <article class="card">
+      <figure><img src="assets/95013e7b27ce.webp" alt=""></figure>
+      <h3 data-en="Values">Hodnoty</h3>
+      <p data-en="The values that drive decisions and behaviour.">Hodnoty, které určují rozhodování a chování.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/da41ea314f68.webp" alt=""></figure>
+      <h3 data-en="Mindset">Přístup</h3>
+      <p data-en="How someone thinks, and how they meet challenges and learning.">Způsob myšlení, přístup k výzvám a učení.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/8209879b7c6b.webp" alt=""></figure>
+      <h3 data-en="Motivation">Motivace</h3>
+      <p data-en="The energy and the reasons that move a person forward.">Energie a důvody, které člověka ženou vpřed.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/ba9e22aaea60.webp" alt=""></figure>
+      <h3 data-en="Ambition">Ambice</h3>
+      <p data-en="Where someone wants to grow, and what genuinely draws them.">Vize, kam chce člověk růst a co ho skutečně láká.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/e3c0cf76405c.webp" alt=""></figure>
+      <h3 data-en="Skills">Dovednosti</h3>
+      <p data-en="The abilities and experience that deliver results.">Schopnosti a zkušenosti, které přinášejí výsledky.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/795e414dde15.webp" alt=""></figure>
+      <h3 data-en="Environment">Prostředí</h3>
+      <p data-en="Culture, relationships and the way people work together.">Kultura, vztahy a způsob spolupráce.</p>
+    </article>
+  </div>
+</section>
+
+<section class="res">
+  <div class="grid">
+    <div>
+      <h2>640 px / 8 bit</h2>
+      <p data-en="Remember when we had 640 pixels and 8-bit colour? Fine as retro, but 4K is better. Now apply that to hiring. 640 pixels and 8-bit colour were the bullet points and a well-written CV. Something was always missing — not in the quality of our work, but in being able to show what the future could look like and what working with a particular client really involves.">Pamatujete si doby, kdy jsme měli k dispozici jen 640 pixelů a viděli barvy v 8 bitech? Je to fajn retro, ale rozlišení ve 4K je mnohem lepší. A teď si to převeďte na nábor. 640 pixelů a 8 bitové barvy byly odrážky a kvalitně zpracované CV. Ale vždy nám k tomu něco chybělo. Nešlo o kvalitu naší práce, ale o to ukázat, jak může vypadat budoucnost a co obnáší spolupráce s konkrétním klientem.</p>
+    </div>
+    <div class="compare">
+      <figure>
+        <img src="assets/063f3a332e81.webp" alt="Ledovec v nízkém rozlišení">
+        <figcaption>640 px / 8 bit</figcaption>
+      </figure>
+      <span class="ar" aria-hidden="true">&rarr;</span>
+      <figure>
+        <img src="assets/45217bafd37b.webp" alt="Ledovec v plném rozlišení">
+        <figcaption>HI/RES</figcaption>
+      </figure>
+    </div>
+    <div class="hi">
+      <h2>HI/RES / 4K</h2>
+      <p data-en="Our COCUMA profiles proved it: when you build material from a real understanding of a company and its DNA, on the same frequency, you can excite people who weren't planning to move at all. Everything clicks, and both sides stay happy long term.">Při COCUMA profilech jsme si ověřili, že když na základě kvalitního poznání firmy a její DNA vytvoříte materiál se stejnou frekvencí, dokážete nadchnout i lidi, kteří se nechystali měnit kariéru. Docílíte toho, že vše do sebe zapadne a na obou stranách je dlouhodobá spokojenost.</p>
+      <p data-en="Today we look at executive search in high resolution. We see millions of colours and plenty of options — but above all we see the right fit, the one that doesn't show on the surface at 640 px in an 8-bit palette. That's COCUMA HI/RES. Because we know how to go below the surface, and we've been learning it at COCUMA for 11 years.">Dnes se díváme na executive search skrze vysoké rozlišení a vidíme miliony barev, mnoho možností, ale hlavně vidíme správný fit, který není vidět na povrchu v rozlišení 640 px a 8 bitové paletě barev. Proto COCUMA HI/RES. Protože umíme jít pod povrch a učíme se to v COCUMA už 11 let.</p>
+    </div>
+  </div>
+</section>
+
+<section class="foot" id="kontakt">
+  <p data-en="Go below the surface.">Jděte pod povrch.</p>
+  <a class="btn orange" href="#" data-en="Let's start working together">Začneme spolupráci<span class="ar" aria-hidden="true">&rarr;</span></a>
+</section>
+
+<script>
+(function(){
+  var swap = [].slice.call(document.querySelectorAll('[data-en]'));
+  swap.forEach(function(el){ el.dataset.cs = el.innerHTML; });
+  function setLang(l){
+    document.documentElement.lang = l;
+    swap.forEach(function(el){
+      var t = l === 'en' ? el.dataset.en : el.dataset.cs;
+      if (el.classList.contains('btn')) t = t + '<span class="ar" aria-hidden="true">→</span>';
+      el.innerHTML = t;
+    });
+    [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+      b.classList.toggle('on', b.dataset.lang === l);
+    });
+  }
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+})();
+</script>
+</body>
+</html>

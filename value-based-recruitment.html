@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value-Based Recruitment — COCUMA HI/RES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111;
+  --cream:#F9F1EA;
+  --orange:#FB6A2C;
+  --deep:#023F49;
+  --blue:#2E7CF6;
+  --rule:#E3DBD2;
+  --muted:#4A4642;
+  --font:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:4vw;
+  --tile:208px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--orange);color:#fff}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+.logo img{width:clamp(150px,13vw,196px)}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--orange)}
+.nav a[aria-current]{color:var(--orange);border-bottom-color:var(--orange)}
+.lang{display:flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.1em;font-weight:700}
+.lang button{background:none;border:0;padding:2px;font:inherit;color:var(--ink);cursor:pointer;opacity:.38;transition:opacity .18s,color .18s}
+.lang button.on{opacity:1}
+.lang button:hover{opacity:1;color:var(--orange)}
+.lang i{font-style:normal;opacity:.3}
+
+/* ---------- opening ---------- */
+.intro{padding:clamp(6px,1.2vw,22px) var(--gut) 0}
+.top{display:grid;grid-template-columns:1fr;align-items:start}
+.top > div{grid-area:1/1;z-index:2;position:relative}
+.top > .shot{grid-area:1/1;z-index:1;width:calc(61% + var(--gut));margin-left:auto}
+h1{font-size:clamp(26px,4vw,64px);max-width:min(56%,900px)}
+.top p{margin:clamp(14px,1.7vw,26px) 0 0;font-size:clamp(12.5px,1.02vw,16px);line-height:1.6;max-width:40ch;color:#232020}
+.shot{margin-right:calc(-1 * var(--gut))}
+.shot img{width:100%;
+}
+
+/* the one oversized line on the page */
+.statement{padding:clamp(4px,1vw,14px) var(--gut) clamp(34px,4.4vw,76px);font-size:clamp(24px,3.55vw,56px);max-width:26ch}
+
+/* ---------- sections ---------- */
+.band{padding:0 var(--gut) clamp(34px,4.4vw,74px)}
+.band h2{font-size:clamp(21px,2.5vw,39px);margin-bottom:clamp(18px,2.2vw,38px)}
+.lede{margin:-.9em 0 clamp(20px,2.4vw,40px);font-size:clamp(13px,1.05vw,17px);line-height:1.6;color:#232020;max-width:60ch}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,58px)}
+.three > * + *{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,58px)}
+.three h3{font-size:clamp(15px,1.55vw,24px);margin-bottom:.6em}
+.why .three > * + *{border-left:0;padding-left:0}
+.why figure{margin:0 0 clamp(10px,1.2vw,20px)}
+.why figure img{width:100%;max-width:var(--tile);border-radius:10px}
+.three p{margin:0;font-size:clamp(11.5px,.94vw,15px);line-height:1.62;color:var(--muted)}
+
+/* numbered steps */
+.steps .head{display:flex;align-items:baseline;gap:clamp(10px,1.1vw,18px);margin-bottom:.7em}
+.steps .n{font-weight:900;letter-spacing:-.04em;color:var(--orange);font-size:clamp(20px,2.3vw,36px);line-height:1}
+.steps h3{margin:0;max-width:14ch}
+
+/* ---------- closing ---------- */
+.foot{background:var(--deep);color:#fff;padding:clamp(30px,3.6vw,56px) var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot p{margin:0;font-weight:900;letter-spacing:-.035em;font-size:clamp(24px,3.4vw,54px);max-width:18ch}
+.btn{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,26px);padding:.95em 1.7em;border-radius:999px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(9.5px,.75vw,12px);letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,border-color .18s}
+.btn .ar{font-size:1.3em;line-height:0}
+.btn:hover{transform:translateY(-2px);background:#E85B1E;border-color:#E85B1E}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .three{grid-template-columns:1fr;gap:22px}
+  .three > * + *{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
+}
+@media (max-width:860px){
+  :root{--gut:20px}
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav ul{order:3;width:100%;gap:16px;flex-wrap:wrap}
+  .top{grid-template-columns:1fr;gap:20px}
+  .top > div,.top > .shot{grid-area:auto;width:auto}
+  .top > .shot{margin-left:calc(-1 * var(--gut))}
+  h1{font-size:30px;max-width:none}
+  .top p{max-width:none}
+  .shot{margin-left:calc(-1 * var(--gut))}
+  .statement{font-size:30px;max-width:none}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES"></a>
+  <nav><ul>
+    <li><a href="zazitek.html" data-en="Experience">Zážitek</a></li>
+    <li><a href="proc-hires.html" data-en="Why HI/RES">Proč HI/RES</a></li>
+    <li><a href="value-based-recruitment.html" data-en="Value-based recruitment" aria-current="page">Value-based recruitment</a></li>
+    <li><a href="kdo-jsme.html" data-en="Who we are">Kdo jsme</a></li>
+  </ul></nav>
+  <div class="lang">
+    <button type="button" data-lang="cs" class="on">CS</button><i>/</i><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="top">
+    <div>
+      <h1 data-en="We believe the right hire can't be made without weighing a company's culture and values.">Věříme, že správný hire se neobejde bez důrazu na kulturu a hodnoty firmy.</h1>
+      <p data-en="The right hire isn't only about technical skills and professional competence. It's also about culture, mindset and how far a candidate's values match the company's.">Správný hire není jen o technických dovednostech a odborné kompetenci. Je to také o kultuře, myšlení a souladu hodnot mezi kandidátem a firmou.</p>
+    </div>
+    <figure class="shot"><img src="assets/74eb21ae191f.webp" alt="Socha Aristotela před oranžovým sluncem s citátem: Ten, kdo neumí být dobrým následovníkem, nemůže být dobrým lídrem."></figure>
+  </div>
+</section>
+
+<h2 class="statement" data-en="Better alignment, better results. For the long run.">Větší soulad, lepší výsledky. Dlouhodobě.</h2>
+
+<section class="band why">
+  <h2 data-en="Why value-based recruitment">Proč Value-Based Recruitment</h2>
+  <div class="three">
+    <article>
+      <figure><img src="assets/0a0698e034c8.webp" alt="Mramorová soška opice, která si zakrývá ústa"></figure>
+      <h3 data-en="A bad hire is expensive.">Špatný hire je drahý.</h3>
+      <p data-en="It's rarely talked about, and it isn't only about money. A hire who doesn't reflect your culture and values is expensive above all for the damage they can do and how costly it is to undo. Good people leaving. Decisions that cost money, or lose you a key client or a whole market. Then you part ways with the person who caused it — they move on, you spend years repairing it. And they did it in good faith; they just never understood your way of thinking and working.">O tom se málokdy mluví, ale není to jen o penězích. Špatný hire, který nereflektuje kulturu a hodnoty, je drahý hlavně tím, jak velké škody může napáchat a jak draze se pak napravují. Odchody kvalitních lidí, špatná rozhodnutí, která stojí peníze nebo kvůli kterým ztratíte klíčového zákazníka či celý trh. Pak se s člověkem, který takové škody napáchal, rozloučíte — on jde dál, vy napravujete roky. Přitom to udělal v dobré víře, jen nepochopil váš způsob myšlení a styl práce.</p>
+    </article>
+    <article>
+      <figure><img src="assets/823e35dc60e3.webp" alt="Mramorová soška opice, která si zakrývá uši"></figure>
+      <h3 data-en="Don't repeat the same mistakes.">Neopakujte stejné chyby.</h3>
+      <p data-en="If nobody flags the risks that come with hiring, it takes a while before you spot them. In good faith you start trusting people — you picked them, after all, and they want to move your company forward. But when you bring in someone who doesn't understand your DNA, they will probably hear something quite different from what you're saying. By the time you work that out, it has cost both sides a lot of nerves and a lot of pointless meetings.">Pokud vás na rizika, která z náboru plynou, nikdo neupozorní, chvíli potrvá, než je rozeznáte. Často totiž v dobré víře začnete lidem důvěřovat — přece jste si je vybrali a oni chtějí vaši firmu posouvat. Jenže když přijmete do týmu člověka, který nerozumí vašemu DNA, bude pravděpodobně slyšet něco úplně jiného, než co mu říkáte. Než to pochopíte, bude to na obou stranách stát spoustu nervů a nesmyslných porad a diskuzí.</p>
+    </article>
+    <article>
+      <figure><img src="assets/c485b04a6ccf.webp" alt="Mramorová soška opice, která si zakrývá oči"></figure>
+      <h3 data-en="Don't go in blind.">Nebuďte slepí.</h3>
+      <p data-en="We understand the role has to be filled fast, and that it's critical. But it's no good closing your eyes to what you'd rather not see — that not even the tenth candidate is the right one. We work to attract someone who, at this particular moment, is in tune with the path you're on and the values you hold. Then you don't have to squint, or shut your eyes and hope it was only a small slip.">Chápeme, že je potřeba roli obsadit rychle a že je to kritické. Ale není dobré zavírat oči před tím, co nechcete vidět — třeba že ani desátý kandidát není ten pravý. My se snažíme k vaší roli přitáhnout člověka, který bude v danou chvíli ladit s cestou, po které jdete, i s hodnotami, které vyznáváte. Nemusíte pak mhouřit ani zavírat oči a doufat, že to bylo jen drobné zaváhání.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band steps">
+  <h2 data-en="A creative process">Kreativní proces</h2>
+  <div class="three">
+    <article>
+      <div class="head"><span class="n">01</span><h3 data-en="Reading the context">Načtení kontextu</h3></div>
+      <p data-en="We get to know your company, team, culture, values and expectations. Together we agree on the goals and on what success looks like.">Poznáme vaši firmu, tým, kulturu, hodnoty i očekávání. Společně si ujasníme cíle a kritéria úspěchu.</p>
+    </article>
+    <article>
+      <div class="head"><span class="n">02</span><h3 data-en="Shaping the role and how it's presented">Práce s obsahem a prezentací role</h3></div>
+      <p data-en="We help you frame the role, name what it's for and present it well on the market — so it reaches the candidates who genuinely fit your values.">Pomáháme roli správně uchopit, pojmenovat její smysl a atraktivně ji prezentovat na trhu — tak, aby oslovila relevantní kandidáty, kteří s vámi hodnotově ladí.</p>
+    </article>
+    <article>
+      <div class="head"><span class="n">03</span><h3 data-en="Meeting in person">Osobní setkání</h3></div>
+      <p data-en="We bring you a carefully chosen shortlist to meet in person. We support your decision, give you feedback and keep the whole process running smoothly from start to finish.">Přivedeme pečlivě vybrané kandidáty, se kterými se osobně setkáte. Podpoříme vás v rozhodování, dáme zpětnou vazbu a postaráme se o hladký průběh celého procesu od začátku do konce.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <h2 data-en="Clear logic, real impact">Jasná logika a reálný dopad</h2>
+  <p class="lede" data-en="Clear and fair, so that everyone gets something out of working together — and feels good about it.">Jasně a férově tak, aby všichni měli ze spolupráce užitek a skvělý pocit.</p>
+  <div class="three">
+    <article>
+      <h3 data-en="Fee for the engagement">Fee za spolupráci</h3>
+      <p data-en="The opening phase — where we confirm the brief together, set up the process and align expectations — is always free and without commitment.">Úvodní fáze spolupráce, ve které si vzájemně potvrdíme zadání, nastavíme proces a sladíme očekávání, je vždy bez závazku a bez poplatku.</p>
+    </article>
+    <article>
+      <h3 data-en="How the fee works">Logika odměny</h3>
+      <p data-en="Success is rewarded only once the candidate we found actually starts. You pay for a real outcome — not for the process, but for the value to your team.">Úspěch odměňujeme až ve chvíli, kdy vám námi vybraný kandidát nastoupí. Platíte tedy za reálný výsledek — ne za proces, ale za hodnotu pro váš tým.</p>
+    </article>
+    <article>
+      <h3 data-en="Guarantee">Garance</h3>
+      <p data-en="You can rely on what we recommend. If the engagement with a recommended candidate doesn't work out as expected, we'll sort it quickly and fairly.">Na naše doporučení se můžete spolehnout. V případě, že spolupráce s doporučeným kandidátem nefunguje podle očekávání, postaráme se o rychlé a férové řešení.</p>
+    </article>
+  </div>
+</section>
+
+<section class="foot">
+  <p data-en="Let's find someone who fits — not just someone who qualifies.">Pojďme najít člověka, který sedne. Ne jen toho, kdo splní zadání.</p>
+  <a class="btn" href="mailto:skondr@cocuma.cz" data-en="Let's start working together">Začneme spolupráci<span class="ar" aria-hidden="true">&rarr;</span></a>
+</section>
+
+<script>
+(function(){
+  var swap = [].slice.call(document.querySelectorAll('[data-en]'));
+  swap.forEach(function(el){ el.dataset.cs = el.innerHTML; });
+  function setLang(l){
+    document.documentElement.lang = l;
+    swap.forEach(function(el){
+      var t = l === 'en' ? el.dataset.en : el.dataset.cs;
+      if (el.classList.contains('btn')) t = t + '<span class="ar" aria-hidden="true">→</span>';
+      el.innerHTML = t;
+    });
+    [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+      b.classList.toggle('on', b.dataset.lang === l);
+    });
+  }
+  [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+})();
+</script>
+</body>
+</html>
