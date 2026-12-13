@@ -165,17 +165,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* --- popisky ledovce: živé pilulky místo nápisů v obrázku --- */
 .pins{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:2;pointer-events:none}
-.pin{position:absolute;top:var(--y);transform:translateY(-50%);display:flex;align-items:center}
-.pin.l{left:2.6%;width:calc(var(--dot) - 2.6%);justify-content:flex-start}
-.pin.r{right:2.6%;width:calc(97.4% - var(--dot));justify-content:flex-end}
+.pin{
+  position:absolute;top:var(--y);display:flex;align-items:center;
+  font-size:clamp(8px,.85vw,15px);white-space:nowrap;
+}
+/* the pin hangs off its dot, so the leader stays the same short length
+   whatever the pill says and however wide the window is */
+.pin.l{right:calc(100% - var(--dot));transform:translate(.3em,-50%)}
+.pin.r{left:var(--dot);transform:translate(-.3em,-50%)}
+.pin .dot{flex:0 0 auto;width:.6em;height:.6em;border-radius:50%;background:#fff}
+.pin .line{flex:0 0 auto;width:clamp(26px,5vw,110px);height:1.5px;background:rgba(255,255,255,.92)}
 .pin .tag{
   flex:0 0 auto;border:1.5px solid rgba(255,255,255,.92);border-radius:999px;
-  color:#fff;font-weight:800;text-transform:uppercase;white-space:nowrap;
-  font-size:clamp(8px,.85vw,15px);letter-spacing:.09em;
-  padding:.5em 1.15em;line-height:1.15;
+  color:#fff;font-weight:800;text-transform:uppercase;
+  letter-spacing:.09em;padding:.5em 1.15em;line-height:1.15;
 }
-.pin .line{flex:1 1 auto;height:1.5px;background:rgba(255,255,255,.92);min-width:10px}
-.pin .dot{flex:0 0 auto;width:.55em;height:.55em;font-size:clamp(8px,.85vw,15px);border-radius:50%;background:#fff}
 @media (max-width:860px){ .pins{display:none} }
 </style>
 </head>
