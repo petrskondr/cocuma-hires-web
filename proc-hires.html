@@ -180,6 +180,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   color:#fff;font-weight:800;text-transform:uppercase;
   letter-spacing:.09em;padding:.5em 1.15em;line-height:1.15;
 }
+.pin.up .tag{background:#fff;border-color:#fff;color:var(--ink)}
+.pin.up .line,.pin.up .dot{background:#fff}
 @media (max-width:860px){ .pins{display:none} }
 </style>
 </head>
@@ -202,6 +204,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   <div class="stage">
     <img src="assets/a7e0c7926da9.webp" alt="Ledovec: nad hladinou je vidět jen jeho špička, pod hladinou je jeho podstatná část.">
     <ul class="pins" aria-hidden="true">
+      <li class="pin up l" style="--y:42%;--dot:58.5%"><span class="tag">CV</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin up r" style="--y:42%;--dot:68%"><i class="dot"></i><i class="line"></i><span class="tag">Skills</span></li>
+      <li class="pin up l" style="--y:50.5%;--dot:52.5%"><span class="tag" data-en="Experience">Praxe</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin up r" style="--y:51.5%;--dot:75.5%"><i class="dot"></i><i class="line"></i><span class="tag">Role</span></li>
+
       <li class="pin l" style="--y:63.5%;--dot:51.5%"><span class="tag" data-en="Values">Hodnoty</span><i class="line"></i><i class="dot"></i></li>
       <li class="pin l" style="--y:69.5%;--dot:54%"><span class="tag" data-en="Attitudes">Postoje</span><i class="line"></i><i class="dot"></i></li>
       <li class="pin l" style="--y:75.5%;--dot:56.5%"><span class="tag" data-en="Beliefs">Přesvědčení</span><i class="line"></i><i class="dot"></i></li>
