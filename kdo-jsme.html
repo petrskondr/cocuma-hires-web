@@ -149,14 +149,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* --- foto z kanceláře je bez vlastního výdechu, tak ho udělá stránka --- */
 .shot img{
-  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3.5%,#000 9%,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
                      radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
                      radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
-                     linear-gradient(99deg,transparent 0,rgba(0,0,0,.16) 10%,rgba(0,0,0,.6) 24%,#000 39%);
-          mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
+                     linear-gradient(99deg,transparent 0,transparent 12%,rgba(0,0,0,.13) 20%,rgba(0,0,0,.58) 33%,#000 46%);
+          mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3.5%,#000 9%,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
                      radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
                      radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
-                     linear-gradient(99deg,transparent 0,rgba(0,0,0,.16) 10%,rgba(0,0,0,.6) 24%,#000 39%);
+                     linear-gradient(99deg,transparent 0,transparent 12%,rgba(0,0,0,.13) 20%,rgba(0,0,0,.58) 33%,#000 46%);
   -webkit-mask-composite:source-in,source-in,source-in;
           mask-composite:intersect,intersect,intersect;
 }
