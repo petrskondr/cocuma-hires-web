@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Děkujeme — COCUMA HI/RES</title>
+<link rel="preload" href="assets/mont-latin-a5ec54920b58.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/mont-latin-ext-a63797c1e1c1.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Montserrat Variable, hostovaný u nás — bez čekání na Google a bez přeskoku sazby */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/mont-latin-a5ec54920b58.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/mont-latin-ext-a63797c1e1c1.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+:root{
+  --ink:#111111;
+  --cream:#F9F1EA;
+  --paper:#FFFDF6;
+  --orange:#FB6A2C;
+  --deep:#023F49;
+  --blue:#2E7CF6;
+  --rule:#E3DBD2;
+  --muted:#4A4642;
+  --tile:208px;
+  --font:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:4vw;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-weight:500;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--orange);color:#fff}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+.logo img{width:clamp(150px,13vw,196px)}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--orange)}
+.nav a[aria-current]{color:var(--orange);border-bottom-color:var(--orange)}
+.lang{display:flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.1em;font-weight:700}
+.lang button{background:none;border:0;padding:2px;font:inherit;color:var(--ink);cursor:pointer;opacity:.38;transition:opacity .18s,color .18s}
+.lang button.on{opacity:1}
+.lang button:hover{opacity:1;color:var(--orange)}
+.lang i{font-style:normal;opacity:.3}
+
+/* ---------- kontakt ---------- */
+.intro{padding:clamp(32px,5.6vw,104px) var(--gut) clamp(26px,3.2vw,52px)}
+h1{font-size:clamp(28px,4.55vw,74px);max-width:min(70%,1080px)}
+.sub{margin:1.3em 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:52ch}
+
+.formsec{padding:0 var(--gut) clamp(42px,5.2vw,90px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.9vw,30px);max-width:980px}
+.f-wide{grid-column:1 / -1}
+label{display:block;font-size:clamp(10px,.8vw,12px);letter-spacing:.13em;text-transform:uppercase;
+  font-weight:800;color:var(--muted);margin-bottom:.7em}
+input,textarea{width:100%;font:inherit;font-size:clamp(13px,1.03vw,16.5px);font-weight:500;color:var(--ink);
+  background:transparent;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;
+  padding:.55em 0 .75em;transition:border-color .18s}
+textarea{min-height:clamp(110px,10vw,170px);resize:vertical;line-height:1.6}
+input:hover,textarea:hover{border-bottom-color:#C9BCAE}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--orange)}
+input::placeholder,textarea::placeholder{color:#B4A89B}
+.hp{position:absolute;left:-9999px}
+.send{display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);flex-wrap:wrap;margin-top:clamp(6px,.8vw,14px)}
+button.btn{cursor:pointer;font-family:inherit}
+.note{margin:0;font-size:clamp(11px,.86vw,13.5px);line-height:1.6;color:var(--muted);max-width:40ch}
+
+/* ---------- nebo volejte ---------- */
+.call{padding:clamp(34px,4.2vw,74px) var(--gut) clamp(40px,4.8vw,84px);border-top:1px solid var(--rule)}
+.call h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(24px,2.8vw,48px)}
+.person{display:grid;grid-template-columns:minmax(0,clamp(220px,25vw,380px)) minmax(0,1fr);
+  gap:clamp(24px,3.4vw,66px);align-items:start}
+.person .panel{background:linear-gradient(to bottom,
+    rgba(251,106,44,0) 0%,rgba(251,106,44,.22) 16%,rgba(251,106,44,.5) 34%,
+    rgba(251,106,44,.78) 62%,rgba(251,106,44,.95) 100%);
+  border-radius:12px;padding:clamp(34px,3.4vw,58px) clamp(16px,1.6vw,28px) clamp(14px,1.4vw,24px)}
+.person .panel img{width:100%;border-radius:10px;display:block}
+.person h3{font-size:clamp(17px,1.75vw,27px);margin:0 0 .18em}
+.person .role{margin:0 0 clamp(18px,2vw,34px);font-size:clamp(12px,.95vw,15px);font-weight:800;color:var(--orange)}
+.lines{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.lines li{border-bottom:1px solid var(--rule);padding:clamp(12px,1.3vw,20px) 0;
+  display:flex;align-items:baseline;gap:clamp(12px,1.6vw,28px)}
+.lines .k{flex:0 0 clamp(78px,8vw,130px);font-size:clamp(10px,.8vw,12px);letter-spacing:.13em;
+  text-transform:uppercase;font-weight:800;color:var(--muted)}
+.lines .v{font-size:clamp(14px,1.25vw,20px);font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.lines a.v:hover{color:var(--orange)}
+.person > div > p{margin:clamp(18px,2vw,32px) 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:52ch}
+
+/* ---------- patička s údaji ---------- */
+.legal{background:var(--deep);color:#fff;padding:clamp(34px,4.2vw,72px) var(--gut)}
+.legal .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.legal h4{margin:0 0 .9em;font-size:clamp(10px,.8vw,12px);letter-spacing:.14em;text-transform:uppercase;
+  font-weight:800;color:rgba(255,255,255,.55)}
+.legal p{margin:0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.65;color:rgba(255,255,255,.92)}
+.legal a{color:inherit}
+
+@media (max-width:860px){
+  form{grid-template-columns:1fr}
+  .person{grid-template-columns:1fr;gap:26px}
+  .legal .cols{grid-template-columns:1fr;gap:26px}
+}
+/* ---------- mid band ---------- */
+.band{background:var(--deep);color:#fff;padding:clamp(40px,5.4vw,96px) var(--gut)}
+.band h2{font-size:clamp(24px,3.4vw,54px);max-width:18ch}
+.band p{margin:1.1em 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:rgba(255,255,255,.82);max-width:62ch}
+
+/* ---------- closing ---------- */
+.foot{background:var(--deep);color:#fff;padding:clamp(30px,3.6vw,56px) var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14)}
+.foot p{margin:0;font-weight:900;letter-spacing:-.035em;font-size:clamp(24px,3.4vw,54px);max-width:18ch}
+.btn{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,26px);padding:.95em 1.7em;border-radius:999px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(9.5px,.75vw,12px);letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,border-color .18s}
+.btn .ar{font-size:1.3em;line-height:0}
+.btn:hover{transform:translateY(-2px);background:#E85B1E;border-color:#E85B1E}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .story p,.phase p{max-width:none}
+}
+@media (max-width:860px){
+  :root{--gut:20px}
+  .nav{flex-wrap:wrap;gap:10px}
+  .nav ul{order:3;width:100%;gap:16px;flex-wrap:wrap}
+  .top{grid-template-columns:1fr;gap:22px}
+  .top > div,.top > .shot{grid-area:auto;width:auto}
+  .top > .shot{margin-left:calc(-1 * var(--gut))}
+  h1{font-size:30px;max-width:none}
+  .lede2{font-size:30px;max-width:none}
+  .shot{margin-left:calc(-1 * var(--gut))}
+  .phase{grid-template-columns:1fr;gap:12px}
+  .phase .when{display:inline-block;margin:0 0 0 14px}
+  .two{grid-template-columns:1fr;gap:34px}
+  .cards{grid-template-columns:1fr;gap:26px}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* --- menu: oranžová kulička značí najetí i stránku, na které jsem --- */
+.nav ul a{position:relative;padding-left:17px;padding-bottom:0;border-bottom:0}
+.nav ul a::before{
+  content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;
+  border-radius:50%;background:var(--orange,#FB6A2C);
+  opacity:0;transform:scale(.35);
+  transition:opacity .2s ease,transform .2s cubic-bezier(.2,.9,.3,1.3);
+}
+.nav ul a:hover::before,.nav ul a[aria-current]::before{opacity:1;transform:none}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--orange,#FB6A2C)}
+/* the logo is a link too — it gets no underline, no dot and no extra height */
+.nav a:hover{border-bottom-color:transparent}
+.nav .logo{padding-bottom:0;border-bottom:0}
+@media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
+
+/* --- foto z kanceláře je bez vlastního výdechu, tak ho udělá stránka --- */
+.shot img{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3.5%,#000 9%,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
+                     radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
+                     radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
+                     linear-gradient(99deg,transparent 0,transparent 12%,rgba(0,0,0,.13) 20%,rgba(0,0,0,.58) 33%,#000 46%);
+          mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3.5%,#000 9%,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%),
+                     radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
+                     radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
+                     linear-gradient(99deg,transparent 0,transparent 12%,rgba(0,0,0,.13) 20%,rgba(0,0,0,.58) 33%,#000 46%);
+  -webkit-mask-composite:source-in,source-in,source-in;
+          mask-composite:intersect,intersect,intersect;
+}
+.top > .shot{width:calc(66% + var(--gut))}
+h1{max-width:min(50%,760px)}
+
+/* --- hero: pod nadpisem subclaim jako na ostatních stránkách --- */
+.sub{margin:1.1em 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.6;color:var(--muted);max-width:46ch}
+.sub2{margin:clamp(18px,2vw,34px) 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:58ch}
+
+/* --- náš příběh: profilová sazba, fotky u kraje, text mezi nimi --- */
+.story-sec{padding:clamp(28px,3.6vw,64px) 0 clamp(20px,2.4vw,40px);--off:clamp(12px,1.45vw,26px)}
+.sp{position:relative;margin:0}
+.sp::before{content:"";position:absolute;z-index:0;background:var(--orange);border-radius:12px}
+.sp img{position:relative;z-index:1;width:100%;display:block}
+.st p{margin:0 0 1.15em;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:46ch}
+.st p:last-child{margin-bottom:0}
+
+/* highlight fotka příběhu */
+.srow.lead{display:grid;grid-template-columns:1fr;align-items:start}
+.srow.lead > *{grid-area:1/1}
+.srow.lead .sp{width:64%;margin-right:auto;z-index:1}
+.srow.lead .sp::before{
+  inset:var(--off) 0 calc(-1 * var(--off)) 0;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
+          mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
+}
+.srow.lead .sp img{
+  border-radius:0 12px 12px 0;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
+          mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
+}
+.srow.lead .st{z-index:2;margin-left:60%;width:min(40%,600px);padding:clamp(22px,3vw,58px) var(--gut) 0 0}
+.srow.lead .st p{max-width:none}
+.srow.lead h2{font-size:clamp(28px,4.55vw,74px);margin:0 0 .55em;margin-left:-22%;white-space:nowrap}
+
+/* ostatní fotky s oranžovým podkladem, text u horní hrany */
+.srow{display:grid;align-items:start;gap:clamp(26px,3.4vw,66px);margin-top:clamp(46px,5.6vw,104px)}
+.srow.pl{grid-template-columns:minmax(0,var(--pw,46%)) minmax(0,1fr)}
+.srow.pr{grid-template-columns:minmax(0,1fr) minmax(0,var(--pw,46%))}
+.srow.pl .st{padding:clamp(4px,.6vw,12px) var(--gut) 0 0}
+.srow.pr .st{padding:clamp(4px,.6vw,12px) 0 0 var(--gut)}
+.srow.pl .sp img{border-radius:0 12px 12px 0}
+.srow.pr .sp img{border-radius:12px 0 0 12px}
+.srow.pl .sp::before{inset:var(--off) calc(-1 * var(--off)) calc(-1 * var(--off)) var(--off)}
+.srow.pr .sp::before{inset:var(--off) var(--off) calc(-1 * var(--off)) calc(-1 * var(--off))}
+
+@media (max-width:1000px){
+  .srow.lead{grid-template-columns:1fr}
+  .srow.lead > *{grid-area:auto}
+  .srow.lead .sp{width:auto}
+  .srow.lead .sp img,.srow.lead .sp::before{border-radius:0;-webkit-mask-image:none;mask-image:none}
+  .srow.lead .sp::before{inset:var(--off) 0 calc(-1 * var(--off)) 0}
+  .srow.lead .st{margin:30px 0 0;width:auto;padding:0 var(--gut)}
+  .srow.lead h2{margin-left:0;white-space:normal}
+  .srow{grid-template-columns:1fr;gap:26px;margin-top:clamp(40px,7vw,72px)}
+  .srow .sp img{border-radius:0}
+  .srow.pl .sp::before,.srow.pr .sp::before{inset:var(--off) 0 calc(-1 * var(--off)) 0}
+  .srow.pl .st,.srow.pr .st{padding:0 var(--gut)}
+  .st p{max-width:none}
+}
+
+/* --- tým: každý člověk na vlastním oranžovém pruhu v šířce sloupce --- */
+.team{padding:clamp(34px,4.2vw,70px) var(--gut) clamp(46px,5.6vw,96px)}
+.team h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(22px,2.6vw,44px)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,60px)}
+.people .panel{
+  background:linear-gradient(to bottom,
+    rgba(251,106,44,0) 0%, rgba(251,106,44,.22) 16%,
+    rgba(251,106,44,.5) 34%, rgba(251,106,44,.78) 62%, rgba(251,106,44,.95) 100%);
+  border-radius:12px;
+  padding:clamp(44px,4.4vw,75px) clamp(16px,1.6vw,28px) clamp(14px,1.4vw,24px);
+}
+.people .panel figure{margin:0}
+.people .panel img{width:100%;border-radius:10px;display:block}
+.people h3{font-size:clamp(17px,1.75vw,27px);margin:.85em 0 .18em}
+.people .role{margin:0;font-size:clamp(12px,.95vw,15px);line-height:1.35;font-weight:800;color:var(--orange)}
+.people > article > p{margin:1.25em 0 0;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.65;color:var(--muted)}
+.people > article > p + p{margin-top:.9em}
+@media (max-width:1000px){
+  .story-sec .plate{position:relative;width:auto;top:0;margin:0 calc(-1 * var(--gut)) 22px}
+  .story-sec .plate img{-webkit-mask-image:none;mask-image:none}
+  .story-copy{max-width:none}
+  .people{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES"></a>
+  <nav><ul>
+    <li><a href="zazitek.html" data-en="Experience">Zážitek</a></li>
+    <li><a href="proc-hires.html" data-en="Why HI/RES">Proč HI/RES</a></li>
+    <li><a href="value-based-recruitment.html" data-en="Value-based recruitment">Value-based recruitment</a></li>
+    <li><a href="kdo-jsme.html" data-en="Who we are">Kdo jsme</a></li>
+    <li><a href="kontakt.html" data-en="Contact">Kontakt</a></li>
+  </ul></nav>
+  <div class="lang">
+    <button type="button" data-lang="cs" class="on">CS</button><i>/</i><button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<section class="intro">
+  <h1 data-en="Thank you, the message is on its way.">Děkujeme, zpráva je na cestě.</h1>
+  <p class="sub" data-en="We read everything that comes in and reply within two working days. If it is urgent, call Martin.">Čteme všechno, co přijde, a odpovídáme do dvou pracovních dnů. Jestli to spěchá, zavolejte Martinovi.</p>
+  <p class="sub"><a class="btn" href="kontakt.html" data-en="Back to contact">Zpět na kontakt<span class="ar" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<script>
+(function(){
+  var swap = [].slice.call(document.querySelectorAll('[data-en]'));
+  swap.forEach(function(el){ el.dataset.cs = el.innerHTML; });
+  function setLang(l){
+    document.documentElement.lang = l;
+    swap.forEach(function(el){
+      var t = l === 'en' ? el.dataset.en : el.dataset.cs;
+      if (t) el.innerHTML = t;
+    });
+    [].forEach.call(document.querySelectorAll('.lang button'), function(b){
+      b.classList.toggle('on', b.dataset.lang === l);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.lang button'), function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+})();
+</script>
+</body>
+</html>
