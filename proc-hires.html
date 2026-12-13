@@ -162,6 +162,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   .res .grid > div:first-child,.res .compare,.res .hi{grid-column:1;grid-row:auto}
 }
 @media (max-width:620px){ .cards{grid-template-columns:1fr} }
+
+/* --- popisky ledovce: živé pilulky místo nápisů v obrázku --- */
+.pins{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:2;pointer-events:none}
+.pin{position:absolute;top:var(--y);transform:translateY(-50%);display:flex;align-items:center}
+.pin.l{left:2.6%;width:calc(var(--dot) - 2.6%);justify-content:flex-start}
+.pin.r{right:2.6%;width:calc(97.4% - var(--dot));justify-content:flex-end}
+.pin .tag{
+  flex:0 0 auto;border:1.5px solid rgba(255,255,255,.92);border-radius:999px;
+  color:#fff;font-weight:800;text-transform:uppercase;white-space:nowrap;
+  font-size:clamp(8px,.85vw,15px);letter-spacing:.09em;
+  padding:.5em 1.15em;line-height:1.15;
+}
+.pin .line{flex:1 1 auto;height:1.5px;background:rgba(255,255,255,.92);min-width:10px}
+.pin .dot{flex:0 0 auto;width:.55em;height:.55em;font-size:clamp(8px,.85vw,15px);border-radius:50%;background:#fff}
+@media (max-width:860px){ .pins{display:none} }
 </style>
 </head>
 <body>
@@ -181,7 +196,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 
 <section class="hero">
   <div class="stage">
-    <img src="assets/0d3af942b32f.webp" alt="Ledovec: nad hladinou je vidět jen jeho špička, pod hladinou je jeho podstatná část.">
+    <img src="assets/a7e0c7926da9.webp" alt="Ledovec: nad hladinou je vidět jen jeho špička, pod hladinou je jeho podstatná část.">
+    <ul class="pins" aria-hidden="true">
+      <li class="pin l" style="--y:63.5%;--dot:51.5%"><span class="tag" data-en="Values">Hodnoty</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin l" style="--y:69.5%;--dot:54%"><span class="tag" data-en="Attitudes">Postoje</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin l" style="--y:75.5%;--dot:56.5%"><span class="tag" data-en="Beliefs">Přesvědčení</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin l" style="--y:81.5%;--dot:58.5%"><span class="tag" data-en="Motivation">Motivace</span><i class="line"></i><i class="dot"></i></li>
+      <li class="pin l" style="--y:87.5%;--dot:60.5%"><span class="tag" data-en="Culture">Kultura</span><i class="line"></i><i class="dot"></i></li>
+
+      <li class="pin r" style="--y:63.5%;--dot:74.5%"><i class="dot"></i><i class="line"></i><span class="tag" data-en="Strengths">Silné stránky</span></li>
+      <li class="pin r" style="--y:69.5%;--dot:71.5%"><i class="dot"></i><i class="line"></i><span class="tag" data-en="Ambition">Ambice</span></li>
+      <li class="pin r" style="--y:75.5%;--dot:69%"><i class="dot"></i><i class="line"></i><span class="tag" data-en="Life direction">Životní směr</span></li>
+      <li class="pin r" style="--y:81.5%;--dot:66.5%"><i class="dot"></i><i class="line"></i><span class="tag" data-en="Relationships">Vztahy</span></li>
+      <li class="pin r" style="--y:87.5%;--dot:64%"><i class="dot"></i><i class="line"></i><span class="tag" data-en="Long-term fit">Dlouhodobý fit</span></li>
+    </ul>
   </div>
 
   <div class="copy">
@@ -199,7 +227,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 <ul class="legend">
   <li class="up" data-en="CV">CV</li><li class="up" data-en="Skills">Skills</li>
   <li class="up" data-en="Experience">Praxe</li><li class="up" data-en="Role">Role</li>
-  <li data-en="Values">Hodnoty</li><li data-en="Ambition">Ambice</li>
+  <li data-en="Values">Hodnoty</li><li data-en="Strengths">Silné stránky</li>
+  <li data-en="Attitudes">Postoje</li><li data-en="Ambition">Ambice</li>
+  <li data-en="Beliefs">Přesvědčení</li><li data-en="Life direction">Životní směr</li>
   <li data-en="Motivation">Motivace</li><li data-en="Relationships">Vztahy</li>
   <li data-en="Culture">Kultura</li><li data-en="Long-term fit">Dlouhodobý fit</li>
 </ul>
