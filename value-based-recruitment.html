@@ -46,8 +46,8 @@ h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
 .top{display:grid;grid-template-columns:1fr;align-items:start}
 .top > div{grid-area:1/1;z-index:2;position:relative}
 .top > .shot{grid-area:1/1;z-index:1;width:calc(61% + var(--gut));margin-left:auto}
-h1{font-size:clamp(26px,4vw,64px);max-width:min(56%,900px)}
-.top p{margin:clamp(14px,1.7vw,26px) 0 0;font-size:clamp(12.5px,1.02vw,16px);line-height:1.6;max-width:40ch;color:#232020}
+h1{font-size:clamp(28px,4.55vw,74px);max-width:min(56%,900px)}
+.top p{margin:clamp(14px,1.7vw,26px) 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.6;max-width:46ch;color:#232020}
 .shot{margin-right:calc(-1 * var(--gut))}
 .shot img{width:100%;
 }
@@ -113,6 +113,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 /* the logo is a link too — it gets no underline and no dot */
 .nav a:hover{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
+
+/* --- jednotná typografická stupnice napříč podstránkami ---
+   nadpis stránky 74 / tvrzení 56 / nadpis sekce 44 / podnadpis 32 / dlaždice 25 / text 16,5 */
+.band h2{font-size:clamp(22px,2.85vw,44px)}
+.band h3{font-size:clamp(16px,1.65vw,25px)}
 </style>
 </head>
 <body>
