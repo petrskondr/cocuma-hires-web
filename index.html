@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COCUMA HI/RES — We work in high resolution</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/mont-latin-a5ec54920b58.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/mont-latin-ext-a63797c1e1c1.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Montserrat Variable, hostovaný u nás — bez čekání na Google a bez přeskoku sazby */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/mont-latin-a5ec54920b58.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/mont-latin-ext-a63797c1e1c1.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
 :root{
   --ink:#0B0B0B;
   --clay:#6B4A38;
@@ -21,26 +28,26 @@ html{scroll-behavior:auto}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:28px 3.4vw}
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4vw 16px}
 .logo{display:block;line-height:0}
-.logo img{width:clamp(178px,18.5vw,264px);height:auto;display:block}
-.nav>nav{margin-left:auto;padding-right:clamp(14px,1.6vw,26px)}
-.nav ul{display:flex;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0;padding:0;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.logo img{width:clamp(150px,13vw,196px);height:auto;display:block}
+.nav>nav{}
+.nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .nav ul.on{opacity:1;transform:none;pointer-events:auto}
 .nav a{
   color:var(--ink);text-decoration:none;font-weight:700;
-  font-size:clamp(10.5px,.86vw,12.5px);letter-spacing:.13em;text-transform:uppercase;
+  font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;
   padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease;
 }
-.nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.nav a:hover{color:var(--orange);border-bottom-color:var(--orange)}
 .lang{display:flex;align-items:center;gap:6px}
 .lang button{
   background:none;border:0;padding:2px 0;cursor:pointer;font:inherit;color:var(--ink);
-  font-weight:700;font-size:clamp(10.5px,.86vw,12.5px);letter-spacing:.13em;
+  font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.13em;
   opacity:.38;transition:opacity .2s ease,color .2s ease;
 }
 .lang button.on{opacity:1}
-.lang button:hover{opacity:1;color:var(--blue)}
+.lang button:hover{opacity:1;color:var(--orange)}
 .lang i{font-style:normal;opacity:.28;font-size:11px}
 .lang button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
 body.v-b .ghost{left:-30%;right:auto;width:130%}
@@ -177,8 +184,9 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
 }
 .nav ul a:hover::before,.nav ul a[aria-current]::before{opacity:1;transform:none}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--orange,#FB6A2C)}
-/* the logo is a link too — it gets no underline and no dot */
+/* the logo is a link too — it gets no underline, no dot and no extra height */
 .nav a:hover{border-bottom-color:transparent}
+.nav .logo{padding-bottom:0;border-bottom:0}
 @media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
 </style>
 </head>
@@ -189,7 +197,7 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
   <nav><ul id="menu">
     <li><a href="zazitek.html" data-cs="Zážitek">Experience</a></li>
     <li><a href="proc-hires.html" data-cs="Proč HI/RES">Why HI/RES</a></li>
-    <li><a href="value-based-recruitment.html" data-cs="Value based recruitment">Value-based recruitment</a></li>
+    <li><a href="value-based-recruitment.html" data-cs="Value-based recruitment">Value-based recruitment</a></li>
     <li><a href="kdo-jsme.html" data-cs="Kdo jsme">Who we are</a></li>
   </ul></nav>
   <div class="lang" id="lang">
