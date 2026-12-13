@@ -158,19 +158,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .top > .shot{width:calc(66% + var(--gut))}
 h1{max-width:min(50%,760px)}
 
-/* --- náš příběh a tým --- */
-.story-sec{padding:clamp(34px,4.2vw,70px) var(--gut) clamp(10px,1.4vw,24px)}
-.story-sec h2,.team h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(22px,2.6vw,44px)}
-.story-sec > p{margin:0 0 1.15em;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:74ch}
-.story-sec .wide{margin:clamp(26px,3.4vw,56px) calc(-1 * var(--gut)) clamp(26px,3.4vw,56px)}
-.story-sec .wide img{width:100%;display:block}
-.team{padding:clamp(34px,4.2vw,70px) var(--gut) clamp(46px,5.6vw,96px)}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,60px);border-top:1px solid var(--rule);padding-top:clamp(26px,3.2vw,52px)}
-.people img{width:100%;border-radius:10px;display:block}
+/* --- náš příběh: nadpis leží ve fotce, text pod ní ve dvou sloupcích --- */
+.story-sec{position:relative;padding:0 0 clamp(10px,1.4vw,24px)}
+.story-sec .plate{margin:0;position:relative}
+.story-sec .plate img{
+  width:100%;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 52%,rgba(0,0,0,.4) 80%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0,#000 52%,rgba(0,0,0,.4) 80%,transparent 100%);
+}
+.story-sec h2{
+  position:absolute;z-index:2;top:clamp(24px,3vw,54px);left:var(--gut);margin:0;
+  color:#fff;font-size:clamp(22px,2.85vw,44px);
+}
+.story-sec .cols{
+  position:relative;z-index:1;
+  margin-top:clamp(-90px,-5vw,-30px);
+  padding:0 var(--gut);columns:2;column-gap:clamp(26px,3.4vw,64px);
+}
+.story-sec .cols p{margin:0 0 1.15em;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);break-inside:avoid}
+
+/* --- tým: za portréty leží oranžový pruh, díly se spojí přes mezery --- */
+.team{padding:clamp(34px,4.2vw,70px) var(--gut) clamp(46px,5.6vw,96px);overflow:hidden}
+.team h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(22px,2.6vw,44px)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,60px)}
+.people figure{position:relative;margin:0}
+.people figure::before{
+  content:"";position:absolute;top:13%;bottom:13%;
+  left:calc(-1 * clamp(12px,1.6vw,30px));right:calc(-1 * clamp(12px,1.6vw,30px));
+  background:var(--orange);
+}
+.people article:first-child figure::before{left:calc(-1 * var(--gut))}
+.people article:last-child figure::before{right:calc(-1 * var(--gut))}
+.people figure img{position:relative;width:100%;border-radius:10px;display:block}
 .people h3{font-size:clamp(16px,1.65vw,25px);margin:1.1em 0 .15em}
 .people .role{margin:0 0 1.1em;font-size:clamp(10.5px,.84vw,13px);letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--orange)}
 .people p{margin:0 0 .9em;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.65;color:var(--muted)}
-@media (max-width:1000px){ .people{grid-template-columns:1fr;gap:38px} .story-sec > p{max-width:none} }
+@media (max-width:1000px){
+  .story-sec .cols{columns:1;margin-top:clamp(-70px,-7vw,-30px)}
+  .people{grid-template-columns:1fr}
+  .people figure::before{left:calc(-1 * var(--gut));right:calc(-1 * var(--gut))}
+}
 </style>
 </head>
 <body>
@@ -191,32 +218,36 @@ h1{max-width:min(50%,760px)}
 <section class="intro">
   <div class="top">
     <div>
-      <h1 data-en="We are COCUMA, and our mission is to connect great professionals with great companies.">Jsme COCUMA a naším posláním je propojovat skvělé profesionály se skvělými firmami.</h1>
+      <h1 data-en="We are COCUMA.">Jsme COCUMA.</h1>
     </div>
     <figure class="shot">
       <img src="assets/bd7e663af2f9.webp" alt="Tři kolegové z COCUMA v rozhovoru v kanceláři, v křeslech kolem konferenčního stolku.">
     </figure>
   </div>
 
-  <p class="lede2" data-en="Since 2015 we have been making great companies visible — companies with a clear DNA and culture — and helping them connect with people who find a place where they can grow and deliver results over the long term, with joy in the work.">Od roku 2015 je naším posláním zviditelňovat skvělé firmy, které mají jasnou DNA a firemní kulturu, a pomáhat jim v propojení s lidmi, kteří najdou prostředí, kde mohou růst a kde mohou dlouhodobě dosahovat výsledků s radostí z práce.</p>
+  <p class="lede2" data-en="Our mission is to connect great professionals with great companies.">Naším posláním je propojovat skvělé profesionály se skvělými firmami.</p>
 
   <div class="rule" aria-hidden="true"><span></span></div>
 </section>
 
 <section class="story-sec">
-  <h2 data-en="Our story">Náš příběh</h2>
-
-  <p data-en="We started as a job board in 2015, when companies still had no idea they could put photographs or video into a job advert. We did it. Today the COCUMA portal holds almost a hundred great companies, each presented with real care, so that we draw people with the same DNA towards them.">Vznikli jsme jako job board v roce 2015, kdy firmy ještě vůbec netušily, že by do pracovního inzerátu mohly přidat fotky nebo videa. My jsme to udělali. Dnes na portálu COCUMA najdete skoro 100 skvělých firem, které velmi pečlivě prezentujeme tak, abychom k nim přitáhli lidi se stejnou DNA.</p>
-
-  <figure class="wide">
+  <figure class="plate">
     <img src="assets/f2e3f3cc4458.webp" alt="Tým COCUMA u společného stolu v kanceláři, vedle neonový nápis Culture Rocks.">
   </figure>
 
-  <p data-en="For eleven years COCUMA has set out to move HR towards creativity. We want great companies to stand out in the market for what they are, who leads them and where they are heading. We feel an enormous commitment to present such companies well and to carry their name in the market with the utmost respect and care. Everything we do is meant to build added value over the long run — value that is plainly visible.">COCUMA má už 11 let za cíl motivovat HR ke kreativitě. Chceme, aby skvělé firmy vynikaly na trhu tím, jaké jsou, kdo je vede a kam směřují. Cítíme obrovský závazek takové firmy skvěle odprezentovat a zastupovat jejich jméno na trhu s maximálním respektem a citlivostí. Vše děláme tak, abychom dlouhodobě stavěli přidanou hodnotu, která bude jasně viditelná.</p>
+  <h2 data-en="Our story">Náš příběh</h2>
 
-  <p data-en="COCUMA HI/RES is simply the next logical step. If we already know how to describe a company well, why not add the ability to go out and find those people on purpose. Martin Hasinec took this part under his wing, after twelve years at Microsoft left him wanting to start something of his own.">COCUMA HI/RES je jen další logický krok. Když už umíme popsat skvěle firmu, proč bychom k této schopnosti nepřidali ještě schopnost takové lidi cíleně na trhu najít. Tuhle část si vzal pod křídla Martin Hasinec, který po 12 letech v Microsoftu měl touhu začít něco svého.</p>
+  <div class="cols">
+    <p data-en="Since 2015 we have been making great companies visible — companies with a clear DNA and culture — and helping them connect with people who find a place where they can grow and deliver results over the long term, with joy in the work.">Od roku 2015 zviditelňujeme skvělé firmy, které mají jasnou DNA a firemní kulturu, a pomáháme jim v propojení s lidmi, kteří najdou prostředí, kde mohou růst a kde mohou dlouhodobě dosahovat výsledků s radostí z práce.</p>
 
-  <p data-en="We like it when people can go to work gladly — when they can look forward to it ninety per cent of the time. There is no greater reward than running into someone whose career you helped along and hearing them say thank you, because they made a great decision. And it delights us when our clients say that the colleague we picked together fits the company, or the project, like a glove.">Máme rádi, když lidé mohou chodit do práce s radostí. Když se na ni z 90 % mohou těšit. Není větší odměny, než když potkáte někoho, komu jste kariérně pomohli, a on vám řekne, že děkuje, protože udělal skvělé rozhodnutí. A velmi nás těší, když naši zákazníci říkají, že kolega, kterého jsme společně vybrali, &bdquo;sedí do firmy nebo projektu jako hrnec na prdel&ldquo;.</p>
+    <p data-en="We started as a job board in 2015, when companies still had no idea they could put photographs or video into a job advert. We did it. Today the COCUMA portal holds almost a hundred great companies, each presented with real care, so that we draw people with the same DNA towards them.">Vznikli jsme jako job board v roce 2015, kdy firmy ještě vůbec netušily, že by do pracovního inzerátu mohly přidat fotky nebo videa. My jsme to udělali. Dnes na portálu COCUMA najdete skoro 100 skvělých firem, které velmi pečlivě prezentujeme tak, abychom k nim přitáhli lidi se stejnou DNA.</p>
+
+    <p data-en="For eleven years COCUMA has set out to move HR towards creativity. We want great companies to stand out in the market for what they are, who leads them and where they are heading. We feel an enormous commitment to present such companies well and to carry their name in the market with the utmost respect and care. Everything we do is meant to build added value over the long run — value that is plainly visible.">COCUMA má už 11 let za cíl motivovat HR ke kreativitě. Chceme, aby skvělé firmy vynikaly na trhu tím, jaké jsou, kdo je vede a kam směřují. Cítíme obrovský závazek takové firmy skvěle odprezentovat a zastupovat jejich jméno na trhu s maximálním respektem a citlivostí. Vše děláme tak, abychom dlouhodobě stavěli přidanou hodnotu, která bude jasně viditelná.</p>
+
+    <p data-en="COCUMA HI/RES is simply the next logical step. If we already know how to describe a company well, why not add the ability to go out and find those people on purpose. Martin Hasinec took this part under his wing, after twelve years at Microsoft left him wanting to start something of his own.">COCUMA HI/RES je jen další logický krok. Když už umíme popsat skvěle firmu, proč bychom k této schopnosti nepřidali ještě schopnost takové lidi cíleně na trhu najít. Tuhle část si vzal pod křídla Martin Hasinec, který po 12 letech v Microsoftu měl touhu začít něco svého.</p>
+
+    <p data-en="We like it when people can go to work gladly — when they can look forward to it ninety per cent of the time. There is no greater reward than running into someone whose career you helped along and hearing them say thank you, because they made a great decision. And it delights us when our clients say that the colleague we picked together fits the company, or the project, like a glove.">Máme rádi, když lidé mohou chodit do práce s radostí. Když se na ni z 90 % mohou těšit. Není větší odměny, než když potkáte někoho, komu jste kariérně pomohli, a on vám řekne, že děkuje, protože udělal skvělé rozhodnutí. A velmi nás těší, když naši zákazníci říkají, že kolega, kterého jsme společně vybrali, &bdquo;sedí do firmy nebo projektu jako hrnec na prdel&ldquo;.</p>
+  </div>
 </section>
 
 <section class="team">
@@ -224,7 +255,7 @@ h1{max-width:min(50%,760px)}
   <div class="people">
 
     <article>
-      <img src="assets/664bb2fa8d6d.webp" alt="Martin Hasinec">
+      <figure><img src="assets/664bb2fa8d6d.webp" alt="Martin Hasinec"></figure>
       <h3>Martin Hasinec</h3>
       <p class="role" data-en="CEO &middot; Chief Expedition Officer">CEO &middot; Chief Expedition Officer</p>
       <p data-en="Changing jobs and tying your life to another company is a big thing. Often it is not one person's decision — everyone brings their whole ecosystem and their family's needs into it. My job is to help the people who want it find that next path, the one that makes sense and is the best one for them at that moment, and then to connect them with our clients, who need the right people at the right time on the way to their own goal.">Změnit práci a spojit svůj život s jinou firmou je velká věc. Často to není jen rozhodnutí jednotlivce, ale každý do rozhodnutí promítá celý svůj ekosystém a potřeby rodiny. Mým úkolem je pomoci lidem, kteří o to stojí, najít tuto další cestu, která bude dávat smysl a bude pro ně v ten moment ta nejlepší, a následně je propojit s našimi zákazníky, kteří na cestě za svým cílem potřebují ty správné lidi ve správný čas.</p>
@@ -232,7 +263,7 @@ h1{max-width:min(50%,760px)}
     </article>
 
     <article>
-      <img src="assets/a101a4de9db3.webp" alt="Petr Skondrojanis">
+      <figure><img src="assets/a101a4de9db3.webp" alt="Petr Skondrojanis"></figure>
       <h3>Petr Skondrojanis</h3>
       <p class="role" data-en="CEO &middot; Chief Experience Officer">CEO &middot; Chief Experience Officer</p>
       <p data-en="My job is to make sure we can give both sides an experience that puts a smile on your face and has you saying: not only did it work, it was great to work together. Keeping that up over the long run takes integrity and respect for the work you do together. I think the way we have built the COCUMA gallery of companies shows that this goal comes first for us.">Mým úkolem je dbát na to, abychom uměli poskytovat na obou stranách zážitek, který vám vyvolá úsměv na tváři a vy si řeknete: &bdquo;Jo, nejen že to fungovalo, ale ještě k tomu to byla skvělá spolupráce.&ldquo; Udržet něco takového dlouhodobě vyžaduje integritu a úctu ke vzájemné spolupráci. Myslím, že způsobem, kterým stavíme galerii firem COCUMA, jsme dokázali, že je pro nás tento cíl na prvním místě.</p>
@@ -241,7 +272,7 @@ h1{max-width:min(50%,760px)}
     </article>
 
     <article>
-      <img src="assets/da5909559fdd.webp" alt="Jakub Štika">
+      <figure><img src="assets/da5909559fdd.webp" alt="Jakub Štika"></figure>
       <h3>Jakub Štika</h3>
       <p class="role" data-en="Senior First Contact Officer">Senior First Contact Officer</p>
       <p data-en="Jakub Štika came to COCUMA HI/RES from a sales role at a technology company — a sentence that rather sums up his background.">Jakub Štika přišel do COCUMA HI/RES z obchodní role v technologické firmě. A tato věta tak trochu definuje jeho background.</p>
