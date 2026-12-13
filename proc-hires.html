@@ -144,6 +144,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 /* the logo is a link too — it gets no underline and no dot */
 .nav a:hover{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
+
+/* --- úpravy sekcí: jeden větší odstavec, dlaždice 3+3, rozlišení pod sebou --- */
+.answers{grid-template-columns:1fr}
+.answers h3{font-size:clamp(22px,2.5vw,40px)}
+.answers p.accent{font-size:clamp(14px,1.3vw,21px);line-height:1.45;max-width:56ch}
+.cards{grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,44px) clamp(14px,1.8vw,34px)}
+.res .grid{grid-template-columns:minmax(0,1fr) auto}
+.res .grid > div:first-child{grid-column:1;grid-row:1}
+.res .compare{grid-column:2;grid-row:1 / span 2;align-self:center}
+.res .compare figure{width:clamp(120px,11.5vw,180px)}
+.res p{max-width:58ch}
+.res .hi{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:clamp(20px,2.4vw,40px)}
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .res .grid{grid-template-columns:1fr}
+  .res .grid > div:first-child,.res .compare,.res .hi{grid-column:1;grid-row:auto}
+}
+@media (max-width:620px){ .cards{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -193,16 +211,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
       <h3 data-en="That's because you're missing depth.">To protože vám chybí hloubka.</h3>
       <p class="accent" data-en="16 million colours — where emotions, ambitions, relationships and shared values live.">16 milionů barev, kde jsou emoce, ambice, vztahy a společné hodnoty.</p>
     </div>
-    <div>
-      <h3 data-en="Find the detail that doesn't show at first glance.">Objevte detaily, které nejsou vidět na první pohled.</h3>
-      <p data-en="Work with us and we'll surface the detail that gives you the depth you need — and makes the decision easier.">Spolupracujte s námi a objevte detaily, které vám potřebnou hloubku ukáží a rozhodování vám usnadní.</p>
-    </div>
   </div>
 </section>
 
 <section class="dims">
   <p class="kicker" data-en="The COCUMA HI/RES approach">COCUMA HI/RES přístup</p>
-  <h2 data-en="We look at recruitment across 6 dimensions.">Díváme se na recruitment z 6 dimenzí.</h2>
+  <h2 data-en="We look at the 6 dimensions of successful recruitment.">Díváme se na 6 dimenzí úspěšného recruitmentu.</h2>
   <div class="cards">
     <article class="card">
       <figure><img src="assets/95013e7b27ce.webp" alt=""></figure>
@@ -255,7 +269,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
       </figure>
     </div>
     <div class="hi">
-      <h2>HI/RES / 4K</h2>
+      <h2>HIGH RESOLUTION</h2>
       <p data-en="Our COCUMA profiles proved it: when you build material from a real understanding of a company and its DNA, on the same frequency, you can excite people who weren't planning to move at all. Everything clicks, and both sides stay happy long term.">Při COCUMA profilech jsme si ověřili, že když na základě kvalitního poznání firmy a její DNA vytvoříte materiál se stejnou frekvencí, dokážete nadchnout i lidi, kteří se nechystali měnit kariéru. Docílíte toho, že vše do sebe zapadne a na obou stranách je dlouhodobá spokojenost.</p>
       <p data-en="Today we look at executive search in high resolution. We see millions of colours and plenty of options — but above all we see the right fit, the one that doesn't show on the surface at 640 px in an 8-bit palette. That's COCUMA HI/RES. Because we know how to go below the surface, and we've been learning it at COCUMA for 11 years.">Dnes se díváme na executive search skrze vysoké rozlišení a vidíme miliony barev, mnoho možností, ale hlavně vidíme správný fit, který není vidět na povrchu v rozlišení 640 px a 8 bitové paletě barev. Proto COCUMA HI/RES. Protože umíme jít pod povrch a učíme se to v COCUMA už 11 let.</p>
     </div>
