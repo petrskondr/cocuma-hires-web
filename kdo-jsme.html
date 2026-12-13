@@ -146,6 +146,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 /* the logo is a link too — it gets no underline and no dot */
 .nav a:hover{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
+
+/* --- foto z kanceláře je bez vlastního výdechu, tak ho udělá stránka --- */
+.shot img{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 14%,#000 34%),
+                     linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 14%,#000 34%),
+                     linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.5) 82%,transparent 100%);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+.top > .shot{width:calc(66% + var(--gut))}
+h1{max-width:min(50%,760px)}
 </style>
 </head>
 <body>
@@ -166,48 +177,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <section class="intro">
   <div class="top">
     <div>
-      <h1 data-en="[Headline, two to three lines]">[Nadpis na dva až tři řádky]</h1>
+      <h1 data-en="We are COCUMA, and our mission is to connect great professionals with great companies.">Jsme COCUMA a naším posláním je propojovat skvělé profesionály se skvělými firmami.</h1>
     </div>
     <figure class="shot">
-      <div class="slot hero">Obraz hero — 1915 × 821</div>
+      <img src="assets/bd7e663af2f9.webp" alt="Tři kolegové z COCUMA v rozhovoru v kanceláři, v křeslech kolem konferenčního stolku.">
     </figure>
   </div>
 
-  <p class="lede2" data-en="[Second line of the headline.]">[Druhá část nadpisu.]</p>
+  <p class="lede2" data-en="Since 2015 we have been making great companies visible — companies with a clear DNA and culture — and helping them connect with people who find a place where they can grow and deliver results over the long term, with joy in the work.">Od roku 2015 je naším posláním zviditelňovat skvělé firmy, které mají jasnou DNA a firemní kulturu, a pomáhat jim v propojení s lidmi, kteří najdou prostředí, kde mohou růst a kde mohou dlouhodobě dosahovat výsledků s radostí z práce.</p>
 
   <div class="rule" aria-hidden="true"><span></span></div>
 
   <div class="story">
     <article>
-      <h3 data-en="[Section heading]">[Nadpis odstavce]</h3>
-      <p data-en="[Three to five sentences about the people behind HI/RES.]">[Tři až pět vět o lidech za HI/RES.]</p>
-    </article>
-  </div>
-</section>
-
-<section class="out">
-  <h2 data-en="[Heading for the team]">[Nadpis sekce o týmu]</h2>
-  <div class="cards">
-    <article>
-      <div class="slot tile">Portrét 208 px</div>
-      <h3 data-en="[Name]">[Jméno]</h3>
-      <p data-en="[Role, and two or three sentences.]">[Role a dvě až tři věty.]</p>
+      <h3 data-en="Joy in the work">Radost z práce</h3>
+      <p data-en="We like it when people can go to work gladly — when they can look forward to it ninety per cent of the time. There is no greater reward than running into someone whose career you helped along and hearing them say thank you, because they made a great decision. And it delights us when our clients say that the colleague we picked together &bdquo;fits the company, or the project, like a glove&ldquo;.">Máme rádi, když lidé mohou chodit do práce s radostí. Když se na ni z 90 % mohou těšit. Není větší odměny, než když potkáte někoho, komu jste kariérně pomohli, a on vám řekne, že děkuje, protože udělal skvělé rozhodnutí. A velmi nás těší, když naši zákazníci říkají, že kolega, kterého jsme společně vybrali, &bdquo;sedí do firmy, nebo projektu jako hrnec na prdel&ldquo;.</p>
     </article>
     <article>
-      <div class="slot tile">Portrét 208 px</div>
-      <h3 data-en="[Name]">[Jméno]</h3>
-      <p data-en="[Role, and two or three sentences.]">[Role a dvě až tři věty.]</p>
-    </article>
-    <article>
-      <div class="slot tile">Portrét 208 px</div>
-      <h3 data-en="[Name]">[Jméno]</h3>
-      <p data-en="[Role, and two or three sentences.]">[Role a dvě až tři věty.]</p>
+      <h3 data-en="A commitment we take seriously">Závazek, který bereme vážně</h3>
+      <p data-en="For eleven years COCUMA has set out to move HR towards creativity. We want great companies to stand out in the market for what they are, who leads them and where they are heading. We feel an enormous commitment to present such companies well and to carry their name in the market with the utmost respect and care. Everything we do is meant to build added value over the long run — value that is plainly visible.">COCUMA má už 11 let za cíl motivovat HR ke kreativitě. Chceme, aby skvělé firmy vynikaly na trhu tím, jaké jsou, kdo je vede a kam směřují. Cítíme obrovský závazek takové firmy skvěle odprezentovat a zastupovat jejich jméno na trhu s maximálním respektem a citlivostí. Vše děláme tak, abychom dlouhodobě stavěli přidanou hodnotu, která bude jasně viditelná.</p>
     </article>
   </div>
 </section>
 
 <section class="foot">
-  <p data-en="[Closing line]">[Závěrečná řádka]</p>
+  <p data-en="Every hire is a culture decision.">Každý hire je rozhodnutí o kultuře.</p>
   <a class="btn" href="mailto:skondr@cocuma.cz" data-en="Let's start working together">Začneme spolupráci<span class="ar" aria-hidden="true">&rarr;</span></a>
 </section>
 
