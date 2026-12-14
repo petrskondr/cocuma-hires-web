@@ -69,7 +69,24 @@ h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
 
 /* ---------- kontakt ---------- */
 .intro{padding:clamp(32px,5.6vw,104px) var(--gut) clamp(26px,3.2vw,52px)}
-h1{font-size:clamp(28px,4.55vw,74px);max-width:min(70%,1080px)}
+.top{display:grid;grid-template-columns:1fr;align-items:center}
+.top > div{grid-area:1/1;z-index:2;position:relative}
+.top > .shot{grid-area:1/1;z-index:1;width:calc(56% + var(--gut));margin-left:auto;margin-right:calc(-1 * var(--gut))}
+.shot{margin:0;position:relative}
+.shot img{width:100%;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3%,#000 9%,#000 62%,rgba(0,0,0,.5) 86%,transparent 100%),
+                     radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
+                     radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
+                     linear-gradient(99deg,transparent 0,transparent 10%,rgba(0,0,0,.13) 19%,rgba(0,0,0,.58) 32%,#000 45%);
+          mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.45) 3%,#000 9%,#000 62%,rgba(0,0,0,.5) 86%,transparent 100%),
+                     radial-gradient(44% 58% at 19% 6%,transparent 0,rgba(0,0,0,.42) 54%,#000 84%),
+                     radial-gradient(36% 48% at 11% 94%,transparent 0,rgba(0,0,0,.46) 56%,#000 86%),
+                     linear-gradient(99deg,transparent 0,transparent 10%,rgba(0,0,0,.13) 19%,rgba(0,0,0,.58) 32%,#000 45%);
+  -webkit-mask-composite:source-in,source-in,source-in;
+          mask-composite:intersect,intersect,intersect;
+}
+h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,800px)}
+
 .sub{margin:1.3em 0 0;font-size:clamp(13px,1.03vw,16.5px);line-height:1.7;color:var(--muted);max-width:52ch}
 
 .formsec{padding:0 var(--gut) clamp(44px,5.4vw,94px)}
@@ -133,6 +150,11 @@ button.btn{cursor:pointer;font-family:inherit}
 .legal a{color:inherit}
 
 @media (max-width:860px){
+  .top{grid-template-columns:1fr;gap:20px}
+  .top > div,.top > .shot{grid-area:auto;width:auto;margin:0}
+  .top > .shot{margin:0 calc(-1 * var(--gut))}
+  .shot img{-webkit-mask-image:none;mask-image:none}
+  h1{max-width:none}
   form{grid-template-columns:1fr;padding:22px 18px 24px}
   .person{grid-template-columns:1fr;gap:26px}
   .legal .cols{grid-template-columns:1fr;gap:26px}
@@ -302,8 +324,15 @@ h1{max-width:min(50%,760px)}
 </header>
 
 <section class="intro">
-  <h1 data-en="Let's talk about the role you are filling.">Pojďme si říct o roli, kterou obsazujete.</h1>
-  <p class="sub" data-en="Write to us what the role is for and where the company is heading. We will get back to you within two working days and suggest a first call.">Napište nám, o jakou roli jde a kam firma směřuje. Ozveme se do dvou pracovních dnů a navrhneme první hovor.</p>
+  <div class="top">
+    <div>
+      <h1 data-en="Let's talk about the role you are filling.">Pojďme si říct o roli, kterou obsazujete.</h1>
+      <p class="sub" data-en="Write to us what the role is for and where the company is heading. We will get back to you within two working days and suggest a first call.">Napište nám, o jakou roli jde a kam firma směřuje. Ozveme se do dvou pracovních dnů a navrhneme první hovor.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/2687ee6ea74c.webp" alt="Kresba anglické telefonní budky na městské ulici, za ní oranžové slunce.">
+    </figure>
+  </div>
 </section>
 
 <section class="formsec">
