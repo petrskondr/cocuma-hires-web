@@ -144,6 +144,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
    nadpis stránky 74 / tvrzení 56 / nadpis sekce 44 / podnadpis 32 / dlaždice 25 / text 16,5 */
 .band h2{font-size:clamp(22px,2.85vw,44px)}
 .band h3{font-size:clamp(16px,1.65vw,25px)}
+
+/* --- reference --- */
+.refs{padding:clamp(40px,5vw,88px) var(--gut) clamp(46px,5.6vw,96px);border-top:1px solid var(--rule)}
+.refs h2{font-size:clamp(22px,2.85vw,44px);margin:0 0 clamp(28px,3.2vw,58px)}
+.reflist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(34px,4.2vw,76px) clamp(26px,3.4vw,66px)}
+.ref{margin:0;display:grid;grid-template-columns:clamp(104px,11vw,168px) minmax(0,1fr);
+  grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,34px);align-items:start}
+.ref .panel{grid-row:1 / span 2;
+  background:linear-gradient(to bottom,rgba(251,106,44,0) 0%,rgba(251,106,44,.22) 16%,
+    rgba(251,106,44,.5) 34%,rgba(251,106,44,.78) 62%,rgba(251,106,44,.95) 100%);
+  border-radius:12px;padding:clamp(16px,1.7vw,28px) clamp(9px,.9vw,15px) clamp(9px,.9vw,15px)}
+.ref .panel img{width:100%;border-radius:8px;display:block}
+.ref figcaption{grid-column:2;grid-row:1}
+.ref .who{margin:0 0 .2em;font-weight:900;letter-spacing:-.02em;font-size:clamp(15px,1.4vw,22px)}
+.ref .role{margin:0;font-size:clamp(11px,.88vw,14px);line-height:1.4;font-weight:800;color:var(--orange)}
+.ref blockquote{grid-column:2;grid-row:2;margin:clamp(12px,1.3vw,22px) 0 0;
+  font-size:clamp(12.5px,.97vw,15.5px);line-height:1.68;color:var(--muted)}
+.ref blockquote::before{content:"\201E"}
+.ref blockquote::after{content:"\201C"}
+@media (max-width:1100px){
+  .reflist{grid-template-columns:1fr;gap:clamp(30px,5vw,48px)}
+}
+@media (max-width:620px){
+  .ref{grid-template-columns:1fr;row-gap:14px}
+  .ref .panel{grid-row:auto;max-width:190px}
+  .ref figcaption,.ref blockquote{grid-column:1}
+}
 </style>
 </head>
 <body>
@@ -229,6 +257,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
       <h3 data-en="Guarantee">Garance</h3>
       <p data-en="You can rely on what we recommend. If the engagement with a recommended candidate doesn't work out as expected, we'll sort it quickly and fairly.">Na naše doporučení se můžete spolehnout. V případě, že spolupráce s doporučeným kandidátem nefunguje podle očekávání, postaráme se o rychlé a férové řešení.</p>
     </article>
+  </div>
+</section>
+
+<section class="refs">
+  <h2 data-en="What our clients say">Co říkají naši klienti</h2>
+  <div class="reflist">
+    <figure class="ref">
+      <div class="panel"><img src="assets/07674851245e.webp" alt="Tomáš Tuček"></div>
+      <figcaption>
+        <p class="who">Tomáš Tuček</p>
+        <p class="role" data-en="Founder, Joyful Craftsmen &amp; CAT">Founder Joyful Craftsmen &amp; CAT</p>
+      </figcaption>
+      <blockquote data-en="I had the chance to work closely with Martin Hasinec of COCUMA HI/RES on filling several key C-level positions, and both his approach and his results went well beyond what I expected. Thanks to his years in large companies Martin has an exceptionally strong network, one we would never have reached on our own. The candidates he brought into our processes would otherwise never have considered us. On top of that I value his authenticity and his ability to grasp exactly who we are, culture included, and to pass that on to candidates in a way that is accurate and appealing at once. The upshot is that everyone we hired through COCUMA HI/RES is still with us and belongs to the core of our C-level team. Martin also combines a human approach with method and reliability, which makes working together both excellent and highly productive.">Měl jsem možnost úzce spolupracovat s Martinem Hasincem z COCUMA HI/RES při obsazování několika klíčových C-level pozic a jeho přístup i výsledky výrazně předčily moje očekávání. Martin díky svým bohatým zkušenostem z velkých firem totiž disponuje výjimečně silnou sítí kontaktů, ke kterým bychom se my sami nikdy nedostali. Kandidáti, které přivedl do výběrových řízení, by o nás jinak vůbec neuvažovali. K tomu oceňuji jeho autenticitu a schopnost přesně pochopit, kdo jsme, včetně naší kultury, což dokáže předat kandidátům způsobem, který je nejen přesný, ale i atraktivní. Výsledkem je, že všichni lidé, které jsme skrze COCUMA HI/RES přijali, jsou s námi dodnes a patří mezi klíčové opory našeho C-level týmu. Martin navíc kombinuje lidský přístup se systematičností a spolehlivostí, díky čemuž je vzájemná spolupráce skvělá a velmi produktivní.</blockquote>
+    </figure>
+    <figure class="ref">
+      <div class="panel"><img src="assets/c1582951c5ee.webp" alt="Jan Hájek"></div>
+      <figcaption>
+        <p class="who">Jan Hájek</p>
+        <p class="role" data-en="Founder, Zážitky.cz">Founder Zážitky.cz</p>
+      </figcaption>
+      <blockquote data-en="Finding a new CEO was more for me than filling a management position. It was a delicate thing; I was looking for a partner, someone I would spend most of my time with for years to come. Martin&#x27;s approach, his professionalism, his unending care and his insight carried me through the whole process to a happy ending — or rather a beginning. And Martin? His care did not stop when the new CEO signed. He stays in touch not only with me but with him as well. I honestly recommend Martin to anyone who cares about choosing the right person for their business.">Hledání nového CEO pro mě bylo víc než jen obsazení manažerské pozice. Byla to věc citlivá, hledal jsem parťáka a člověka, se kterým budu následující roky trávit většinu času. Martinův přístup, profesionalita, nekončící péče a vhledy mi pomohly se dostat skrz celý proces až do zdárného konce, nebo respektive začátku. A Martin? Jeho péče neskončila podpisem smlouvy s novým CEO, ale je v kontaktu nejenom se mnou, ale i s ním i nadále. Upřímně doporučuju Martina všem, kterým záleží na výběru toho správného člověka do jejich byznysu.</blockquote>
+    </figure>
+    <figure class="ref">
+      <div class="panel"><img src="assets/25e79a458f54.webp" alt="Miloš Krejník"></div>
+      <figcaption>
+        <p class="who">Miloš Krejník</p>
+        <p class="role" data-en="Co-Founder, Qminers &middot; Founder, Vertue">Co-Founder Qminers, Founder Vertue</p>
+      </figcaption>
+      <blockquote data-en="Over the course of our work together Martin and I successfully filled several very different positions. I find working with him highly functional and at the same time open and friendly. I particularly value that he is not afraid to step into fields or roles he has no prior experience of, and still grasps them quickly, frames them correctly and carries them through to a successful result.">S Martinem jsme během naší spolupráce úspěšně obsadili několik různorodých pozic. Spolupráci s ním vnímám jako velmi funkční, ale zároveň otevřenou a přátelskou. Velmi si cením také toho, že se nebojí vstupovat i do oblastí či rolí, s nimiž neměl předchozí zkušenost, a přesto je dokáže rychle pochopit, správně uchopit a dovést k úspěšnému výsledku.</blockquote>
+    </figure>
+    <figure class="ref">
+      <div class="panel"><img src="assets/5d4c03de023b.webp" alt="Peter Hajduček"></div>
+      <figcaption>
+        <p class="who">Peter Hajduček</p>
+        <p class="role" data-en="Founder, Footshop">Founder Footshop</p>
+      </figcaption>
+      <blockquote data-en="Working with COCUMA HI/RES is remarkable on several levels. From listening in depth to understand our needs properly, through getting to know the company thoroughly to maximise fit, to a very creative way of presenting the role and a genuinely partnered approach to assessing candidates. COCUMA optimises for our benefit, and where interests might conflict it even puts the client&#x27;s need ahead of its own. I warmly recommend working with them.">Spolupráca s COCUMA HI/RES je mimoriadna na niekoľkých úrovniach. Od hĺbkového načúvania pre správne pochopenie našich potrieb, cez silné zoznámenie sa s firmou pre maximalizáciu fitu, až po veľmi kreatívny prístup ku prezentácii danej role a veľmi partnerský prístup pri posudzovaní kandidátov. COCUMA optimalizuje na náš benefit a v prípade potenciálneho konfliktu záujmov dokonca uprednostní potrebu klienta pred vlastným záujmom. Veľmi odporúčam spoluprácu.</blockquote>
+    </figure>
   </div>
 </section>
 
