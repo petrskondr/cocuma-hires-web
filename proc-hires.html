@@ -232,39 +232,48 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .hero p{max-width:50ch}
 .hero .btn.line{background:#fff}
 
-/* --- reference --- */
-.refs{padding:clamp(40px,5vw,88px) var(--gut) clamp(46px,5.6vw,96px);border-top:1px solid var(--rule)}
-.refs h2{font-size:clamp(22px,2.85vw,44px);margin:0 0 clamp(28px,3.2vw,58px)}
-.reflist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(34px,4.2vw,76px) clamp(26px,3.4vw,66px)}
-.ref{margin:0;display:grid;grid-template-columns:clamp(104px,11vw,168px) minmax(0,1fr);
-  grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,34px);align-items:start}
-.ref .panel{grid-row:1 / span 2;
+/* --- reference: stejný formát jako lidé na Kdo jsme, posouvané šipkami --- */
+.refs{padding:clamp(40px,5vw,88px) 0 clamp(46px,5.6vw,96px);border-top:1px solid var(--rule)}
+.refhead{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 var(--gut);margin-bottom:clamp(26px,3vw,52px)}
+.refs h2{font-size:clamp(22px,2.85vw,44px);margin:0}
+.refnav{display:flex;gap:10px;flex:0 0 auto}
+.arw{width:clamp(38px,3.4vw,52px);height:clamp(38px,3.4vw,52px);border-radius:50%;
+  border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;
+  font:inherit;font-size:clamp(14px,1.2vw,19px);line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .18s,background .18s,color .18s,opacity .18s}
+.arw:hover:not(:disabled){border-color:var(--orange);background:var(--orange);color:#fff}
+.arw:disabled{opacity:.3;cursor:default}
+
+.reftrack{display:grid;grid-auto-flow:column;align-items:start;
+  grid-auto-columns:calc((100% - 2 * clamp(24px,3.2vw,60px)) / 3);
+  gap:clamp(24px,3.2vw,60px);
+  padding:0 var(--gut) 4px;
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);
+  scrollbar-width:none;-ms-overflow-style:none}
+.reftrack::-webkit-scrollbar{display:none}
+.reftrack:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+
+.ref{margin:0;scroll-snap-align:start}
+.ref .panel{
   background:linear-gradient(to bottom,rgba(251,106,44,0) 0%,rgba(251,106,44,.22) 16%,
     rgba(251,106,44,.5) 34%,rgba(251,106,44,.78) 62%,rgba(251,106,44,.95) 100%);
-  border-radius:12px;padding:clamp(16px,1.7vw,28px) clamp(9px,.9vw,15px) clamp(9px,.9vw,15px)}
-.ref .panel img{width:100%;border-radius:8px;display:block}
-.ref figcaption{grid-column:2;grid-row:1}
-.ref .who{margin:0 0 .2em;font-weight:900;letter-spacing:-.02em;font-size:clamp(15px,1.4vw,22px)}
-.ref .role{margin:0;font-size:clamp(11px,.88vw,14px);line-height:1.4;font-weight:800;color:var(--orange)}
-.ref blockquote{grid-column:2;grid-row:2;margin:clamp(12px,1.3vw,22px) 0 0;
-  font-size:clamp(12.5px,.97vw,15.5px);line-height:1.68;color:var(--muted)}
+  border-radius:12px;padding:clamp(44px,4.4vw,75px) clamp(16px,1.6vw,28px) clamp(14px,1.4vw,24px)}
+.ref .panel img{width:100%;border-radius:10px;display:block}
+.ref figcaption{margin:.85em 0 0}
+.ref .who{margin:0 0 .18em;font-weight:900;letter-spacing:-.02em;font-size:clamp(17px,1.75vw,27px)}
+.ref .role{margin:0;font-size:clamp(12px,.95vw,15px);line-height:1.35;font-weight:800;color:var(--orange)}
+.ref blockquote{margin:1.25em 0 0;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.65;color:var(--muted)}
 .ref blockquote::before{content:"\201E"}
 .ref blockquote::after{content:"\201C"}
-@media (max-width:1100px){
-  .reflist{grid-template-columns:1fr;gap:clamp(30px,5vw,48px)}
-}
-@media (max-width:620px){
-  .ref{grid-template-columns:1fr;row-gap:14px}
-  .ref .panel{grid-row:auto;max-width:190px}
-  .ref figcaption,.ref blockquote{grid-column:1}
-}
 
-/* --- tlačítka patří do vody, hladina je v 61 % výšky obrazu --- */
-@media (min-width:861px){
-  .hero .copy{height:100%;pointer-events:none}
-  .hero .copy .inner{pointer-events:auto}
-  .hero .cta{position:absolute;top:65.5%;left:var(--gut);margin-top:0;pointer-events:auto}
+@media (max-width:1100px){
+  .reftrack{grid-auto-columns:calc((100% - clamp(24px,3.2vw,60px)) / 2)}
+}
+@media (max-width:700px){
+  .reftrack{grid-auto-columns:88%}
 }
 </style>
 </head>
@@ -402,8 +411,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 </section>
 
 <section class="refs">
-  <h2 data-en="What our clients say">Co říkají naši klienti</h2>
-  <div class="reflist">
+  <div class="refhead">
+    <h2 data-en="What our clients say">Co říkají naši klienti</h2>
+    <div class="refnav">
+      <button type="button" class="arw" data-dir="-1" aria-label="Předchozí reference" data-en-label="Previous testimonial">&larr;</button>
+      <button type="button" class="arw" data-dir="1" aria-label="Další reference" data-en-label="Next testimonial">&rarr;</button>
+    </div>
+  </div>
+  <div class="reftrack" tabindex="0">
     <figure class="ref">
       <div class="panel"><img src="assets/07674851245e.webp" alt="Tomáš Tuček"></div>
       <figcaption>
@@ -462,6 +477,42 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.dataset.lang); });
   });
+})();
+
+(function(){
+  var track = document.querySelector('.reftrack');
+  if (!track) return;
+  var arrows = [].slice.call(document.querySelectorAll('.arw'));
+  function step(){
+    var first = track.querySelector('.ref');
+    if (!first) return track.clientWidth;
+    return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+  }
+  function sync(){
+    var max = track.scrollWidth - track.clientWidth - 2;
+    arrows.forEach(function(b){
+      b.disabled = b.dataset.dir === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+    });
+  }
+  arrows.forEach(function(b){
+    b.addEventListener('click', function(){
+      track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+  track.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+
+  // popisky šipek pro odečítače obrazovky se mění s jazykem
+  arrows.forEach(function(b){ b.dataset.csLabel = b.getAttribute('aria-label'); });
+  function labels(){
+    var en = document.documentElement.lang === 'en';
+    arrows.forEach(function(b){
+      b.setAttribute('aria-label', en ? b.dataset.enLabel : b.dataset.csLabel);
+    });
+  }
+  new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  labels();
 })();
 </script>
 </body>
