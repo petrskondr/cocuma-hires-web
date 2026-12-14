@@ -341,8 +341,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
     });
   }
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+    b.addEventListener('click', function(){
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('hires-lang', b.dataset.lang); } catch (e) {}
+    });
   });
+
+  // zvolený jazyk drží i při přechodu na další stránku
+  var saved = null;
+  try { saved = localStorage.getItem('hires-lang'); } catch (e) {}
+  if (saved === 'en') setLang('en');
 })();
 
 (function(){

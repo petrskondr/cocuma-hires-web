@@ -370,9 +370,14 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
     });
   }
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+    b.addEventListener('click', function(){
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('hires-lang', b.dataset.lang); } catch (e) {}
+    });
   });
-  setLang('cs');
+  var saved = null;
+  try { saved = localStorage.getItem('hires-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'cs');
 
   function fitCopy(){
     var copy = document.querySelector('.copy');
