@@ -177,7 +177,13 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
   .btn.outline{border-color:var(--ink);color:var(--ink)}
   .btn.outline:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .visual{right:-3vw;bottom:-2vh;height:28vh;width:22vh}
-  .ghost{height:26vh}
+  .ghost{height:26vh;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%),
+                       linear-gradient(to right,transparent 0,#000 13%,#000 72%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%),
+                       linear-gradient(to right,transparent 0,#000 13%,#000 72%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  body.v-d .ghost{left:-18%;width:116%;height:32vh}
   .copy{left:20px;right:20px;width:auto;top:max(18vh,136px)}
   h1 .l1{font-size:8.4vw}
   h1 .l2{font-size:11.6vw}
