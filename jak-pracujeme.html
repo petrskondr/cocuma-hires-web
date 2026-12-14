@@ -209,7 +209,9 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
     opacity:0;visibility:hidden;transform:translateY(-8px);
     transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.3,1),visibility .22s}
   body.menu-open .nav > nav{opacity:1;visibility:visible;transform:none}
-  .nav > nav ul{display:block;width:auto;margin:0;padding:0;order:0}
+  /* na titulce se menu odkrývá až při scrollu — v panelu musí být vidět vždy */
+  .nav > nav ul{display:block;width:auto;margin:0;padding:0;order:0;
+    opacity:1;transform:none;pointer-events:auto}
   .nav > nav ul li{margin:0}
   .nav > nav ul a{display:block;font-size:clamp(21px,6.4vw,30px);line-height:1.18;
     letter-spacing:-.03em;text-transform:none;font-weight:900;
