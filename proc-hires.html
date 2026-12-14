@@ -308,6 +308,18 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
   .nav > nav ul a::before{width:11px;height:11px;margin-top:-5.5px;top:calc(13px + .59em)}
   body.menu-open{overflow:hidden}
 }
+
+/* --- na mobilu jeden obrázek s popisky místo živých pilulek a seznamu --- */
+.baked{display:none}
+.baked img{width:100%;display:block}
+@media (max-width:860px){
+  .baked{display:block;position:relative;z-index:2}
+  .stage > img{display:none}
+  .legend{display:none}
+  .hero .copy{position:static;padding:clamp(18px,4vw,30px) var(--gut) 0}
+  .hero .inner{max-width:none}
+  .hero .cta{position:static;margin-top:clamp(18px,4vw,28px)}
+}
 </style>
 </head>
 <body>
@@ -330,7 +342,8 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
 <section class="hero">
   <div class="stage">
     <img src="assets/a7e0c7926da9.webp" alt="Ledovec: nad hladinou je vidět jen jeho špička, pod hladinou je jeho podstatná část.">
-    <ul class="pins" aria-hidden="true">
+      <div class="baked" aria-hidden="false" data-en="&lt;img src=&quot;assets/1557e6fecc46.webp&quot; alt=&quot;An iceberg against an orange sun: above the water CV, skills, experience and role; below it values, attitudes, beliefs, motivation, culture, strengths, ambition, direction in life, relationships and long-term fit.&quot;&gt;"><img src="assets/7d115489a620.webp" alt="Ledovec s oranžovým sluncem: nad hladinou CV, Skills, Praxe a Role, pod hladinou hodnoty, postoje, přesvědčení, motivace, kultura, silné stránky, ambice, životní směr, vztahy a dlouhodobý fit."></div>
+<ul class="pins" aria-hidden="true">
       <li class="pin up l" style="--y:42%;--dot:58.5%"><span class="tag">CV</span><i class="line"></i><i class="dot"></i></li>
       <li class="pin up r" style="--y:42%;--dot:68%"><i class="dot"></i><i class="line"></i><span class="tag">Skills</span></li>
       <li class="pin up l" style="--y:50.5%;--dot:52.5%"><span class="tag" data-en="Experience">Praxe</span><i class="line"></i><i class="dot"></i></li>
