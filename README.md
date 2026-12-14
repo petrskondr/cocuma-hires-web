@@ -31,8 +31,35 @@ Každý text je na stránce dvakrát. Česky mezi značkami, anglicky v atributu
 Když měníš český text, změň i `data-en`, jinak se přepínač CS/EN rozejde.
 Na titulce je to obráceně — anglicky mezi značkami, česky v `data-cs`.
 
+## Kontrola před nasazením
+
+```
+node check.js
+```
+
+Projede všech osm stránek v headless prohlížeči (desktop i mobil), asi minutu
+a půl. Skončí s kódem 0 když je vše v pořádku, 1 když něco neprošlo — dá se
+tedy pověsit i do CI.
+
+Nehlídá, jestli je web hezký. Hlídá věci, které už jednou byly rozbité a nikdo
+si toho nevšiml: tlačítka na Proč HI/RES musí ležet ve vodě, menu na mobilu se
+musí nejen otevřít, ale odkazy v něm musí být doopravdy vidět a klikatelné,
+přepnutí CS → EN → CS musí vrátit přesně původní text, u tlačítek musí zůstat
+právě jedna šipka, nic nesmí přetékat do stran a písmo se nesmí tahat z Googlu.
+
+Když se přidá nová stránka, patří do pole `PAGES` na začátku skriptu.
+
+Playwright je nainstalovaný globálně. Pokud `node check.js` spadne na
+`Cannot find module 'playwright'`, pusť to jako:
+
+```
+NODE_PATH=/opt/npm-tools/node_modules node check.js
+```
+
 ## Co je ještě otevřené
 
-- `jak-pracujeme.html` a `kdo-jsme.html` mají texty v hranatých závorkách
-- kontaktní adresa je dočasně `skondr@cocuma.cz`, má se změnit na kolegu
-- chybí favicon, `robots.txt` a OG náhledy pro sdílení
+- Jakub Štika má na „Kdo jsme" nedokončenou větu v medailonku
+- Microsoft: v příběhu 12 let, u Martina 9 let (LinkedIn říká 9)
+- role Martina se liší mezi Kontaktem a stránkou Kdo jsme
+- „Jak pracujeme" není v horním menu
+- repozitář je veřejný, dá se přepnout na Private

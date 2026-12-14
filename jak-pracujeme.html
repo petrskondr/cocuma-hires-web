@@ -336,11 +336,17 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
 <script>
 (function(){
   var swap = [].slice.call(document.querySelectorAll('[data-en]'));
-  swap.forEach(function(el){ el.dataset.cs = el.innerHTML; });
+  swap.forEach(function(el){
+    // u tlačítek si pamatujeme jen text — šipku dolepuje setLang, jinak by se zdvojila
+    el.dataset.cs = el.classList.contains('btn')
+      ? el.textContent.replace(/\u2192/g, '').trim()
+      : el.innerHTML;
+  });
   function setLang(l){
     document.documentElement.lang = l;
     swap.forEach(function(el){
       var t = l === 'en' ? el.dataset.en : el.dataset.cs;
+      if (el.classList.contains('btn')) t = t + '<span class="ar" aria-hidden="true">\u2192</span>';
       if (t) el.innerHTML = t;
     });
     [].forEach.call(document.querySelectorAll('.lang button'), function(b){
