@@ -259,6 +259,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   .ref .panel{grid-row:auto;max-width:190px}
   .ref figcaption,.ref blockquote{grid-column:1}
 }
+
+/* --- tlačítka patří do vody, hladina je v 61 % výšky obrazu --- */
+@media (min-width:861px){
+  .hero .copy{height:100%;pointer-events:none}
+  .hero .copy .inner{pointer-events:auto}
+  .hero .cta{position:absolute;top:65.5%;left:var(--gut);margin-top:0;pointer-events:auto}
+}
 </style>
 </head>
 <body>
@@ -306,7 +313,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
       <p data-en="When you decide only by what shows on the surface, you miss what matters most: whether someone fits your culture, whether you'll enjoy spending time together, and whether your values and attitudes line up.">Když se rozhodujete jen podle toho, co vidíte na povrchu, unikne vám to nejdůležitější, jestli to bude fit do vaší kultury, jestli vás bude bavit spolu trávit čas a jestli se shodují vaše vnitřní postoje a hodnoty.</p>
       <div class="cta">
         <a class="btn solid" href="kontakt.html" data-en="Work with us">Spolupracujte s námi<span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="btn line" href="#" data-en="How we work">Jak pracujeme<span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="btn line" href="jak-pracujeme.html" data-en="How we work">Jak pracujeme<span class="ar" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
