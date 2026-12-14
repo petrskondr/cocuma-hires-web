@@ -172,17 +172,19 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:
   .pin{display:none}
   .nav{padding:16px 20px}
   .logo img{width:150px}
-  .nav ul{display:none}
   .scrolly{height:calc(100vh + 700px)}
-  .visual{right:-2vw;bottom:-3vh;height:46vh;width:36vh}
-  .ghost{height:34vh}
-  .copy{left:20px;right:20px;width:auto;top:15vh}
+  /* bílé tlačítko mělo smysl nad mrakem, na mobilu leží na bílé */
+  .btn.outline{border-color:var(--ink);color:var(--ink)}
+  .btn.outline:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .visual{right:-3vw;bottom:-2vh;height:28vh;width:22vh}
+  .ghost{height:26vh}
+  .copy{left:20px;right:20px;width:auto;top:max(18vh,136px)}
   h1 .l1{font-size:8.4vw}
   h1 .l2{font-size:11.6vw}
   .sub{white-space:normal;font-size:4.2vw}
   .lede{min-height:8.5em;font-size:14px}
   .btn{padding:12px 15px;gap:14px}
-  .finale{font-size:6vw;max-width:none;margin-top:1.1em}
+  .finale{font-size:5.6vw;max-width:none;margin-top:.8em}
   .pin .leader,.pin .dot{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
@@ -206,6 +208,38 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
 .nav a:hover{border-bottom-color:transparent}
 .nav .logo{padding-bottom:0;border-bottom:0}
 @media (prefers-reduced-motion:reduce){.nav ul a::before{transition:none}}
+
+/* ---------- mobilní menu ---------- */
+.burger{display:none;position:relative;z-index:70;width:44px;height:44px;margin:-10px -10px -10px 0;
+  padding:0;border:0;background:none;cursor:pointer;flex:0 0 auto}
+.burger span{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform .26s cubic-bezier(.2,.8,.3,1),opacity .18s}
+.burger span:nth-child(1){top:15px}
+.burger span:nth-child(2){top:21px}
+.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{flex-wrap:nowrap;gap:14px}
+  .nav .logo,.nav .lang{position:relative;z-index:70}
+  .nav .lang{margin-left:auto;order:2}
+  .burger{order:3;margin-left:4px}
+  .nav > nav{position:fixed;inset:0;z-index:65;background:var(--paper,#fff);
+    display:block;padding:104px 22px 40px;overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.3,1),visibility .22s}
+  body.menu-open .nav > nav{opacity:1;visibility:visible;transform:none}
+  .nav > nav ul{display:block;width:auto;margin:0;padding:0;order:0}
+  .nav > nav ul li{margin:0}
+  .nav > nav ul a{display:block;font-size:clamp(21px,6.4vw,30px);line-height:1.18;
+    letter-spacing:-.03em;text-transform:none;font-weight:900;
+    padding:13px 0 13px 28px;border-bottom:0}
+  .nav > nav ul a::before{width:11px;height:11px;margin-top:-5.5px;top:calc(13px + .59em)}
+  body.menu-open{overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -219,6 +253,7 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
     <li><a href="kdo-jsme.html" data-cs="Kdo jsme">Who we are</a></li>
     <li><a href="kontakt.html" data-cs="Kontakt">Contact</a></li>
   </ul></nav>
+  <button type="button" class="burger" id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu" data-en-label="Menu"><span></span><span></span><span></span></button>
   <div class="lang" id="lang">
     <button type="button" data-lang="cs">CS</button><i>/</i><button type="button" data-lang="en" class="on">EN</button>
   </div>
@@ -394,6 +429,29 @@ html[lang="cs"] h1 .l2{font-size:clamp(30px,4.45vw,68px)}
   fitCopy();
   window.addEventListener('resize', fitCopy);
 
+})();
+
+(function(){
+  var burger = document.getElementById('burger');
+  var panel  = document.querySelector('.nav > nav');
+  if (!burger || !panel) return;
+  function open(on){
+    document.body.classList.toggle('menu-open', on);
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function(){
+    open(!document.body.classList.contains('menu-open'));
+  });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) open(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') open(false); });
+  window.addEventListener('resize', function(){ if (innerWidth > 900) open(false); });
+
+  burger.dataset.csLabel = burger.getAttribute('aria-label');
+  function label(){
+    burger.setAttribute('aria-label',
+      document.documentElement.lang === 'en' ? burger.dataset.enLabel : burger.dataset.csLabel);
+  }
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </body>

@@ -109,8 +109,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 }
 @media (max-width:860px){
   :root{--gut:20px}
-  .nav{flex-wrap:wrap;gap:10px}
-  .nav ul{order:3;width:100%;gap:16px;flex-wrap:wrap}
+  .nav{position:sticky;top:0;z-index:70;background:var(--cream)}
   .top{grid-template-columns:1fr;gap:22px}
   .top > div,.top > .shot{grid-area:auto;width:auto}
   .top > .shot{margin-left:calc(-1 * var(--gut))}
@@ -180,19 +179,52 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 @media (max-width:700px){
   .reftrack{grid-auto-columns:88%}
 }
+
+/* ---------- mobilní menu ---------- */
+.burger{display:none;position:relative;z-index:70;width:44px;height:44px;margin:-10px -10px -10px 0;
+  padding:0;border:0;background:none;cursor:pointer;flex:0 0 auto}
+.burger span{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);border-radius:2px;
+  transition:transform .26s cubic-bezier(.2,.8,.3,1),opacity .18s}
+.burger span:nth-child(1){top:15px}
+.burger span:nth-child(2){top:21px}
+.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{flex-wrap:nowrap;gap:14px}
+  .nav .logo,.nav .lang{position:relative;z-index:70}
+  .nav .lang{margin-left:auto;order:2}
+  .burger{order:3;margin-left:4px}
+  .nav > nav{position:fixed;inset:0;z-index:65;background:var(--paper,#fff);
+    display:block;padding:104px 22px 40px;overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.3,1),visibility .22s}
+  body.menu-open .nav > nav{opacity:1;visibility:visible;transform:none}
+  .nav > nav ul{display:block;width:auto;margin:0;padding:0;order:0}
+  .nav > nav ul li{margin:0}
+  .nav > nav ul a{display:block;font-size:clamp(21px,6.4vw,30px);line-height:1.18;
+    letter-spacing:-.03em;text-transform:none;font-weight:900;
+    padding:13px 0 13px 28px;border-bottom:0}
+  .nav > nav ul a::before{width:11px;height:11px;margin-top:-5.5px;top:calc(13px + .59em)}
+  body.menu-open{overflow:hidden}
+}
 </style>
 </head>
 <body>
 
 <header class="nav">
   <a class="logo" href="index.html"><img src="assets/05f47c271331.png" alt="COCUMA HI/RES"></a>
-  <nav><ul>
+  <nav><ul id="menu">
     <li><a href="zazitek.html" data-en="Experience" aria-current="page">Zážitek</a></li>
     <li><a href="proc-hires.html" data-en="Why HI/RES">Proč HI/RES</a></li>
     <li><a href="value-based-recruitment.html" data-en="Value-based recruitment">Value-based recruitment</a></li>
     <li><a href="kdo-jsme.html" data-en="Who we are">Kdo jsme</a></li>
     <li><a href="kontakt.html" data-en="Contact">Kontakt</a></li>
   </ul></nav>
+  <button type="button" class="burger" id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu" data-en-label="Menu"><span></span><span></span><span></span></button>
   <div class="lang">
     <button type="button" data-lang="cs" class="on">CS</button><i>/</i><button type="button" data-lang="en">EN</button>
   </div>
@@ -380,6 +412,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   }
   new MutationObserver(labels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   labels();
+})();
+
+(function(){
+  var burger = document.getElementById('burger');
+  var panel  = document.querySelector('.nav > nav');
+  if (!burger || !panel) return;
+  function open(on){
+    document.body.classList.toggle('menu-open', on);
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function(){
+    open(!document.body.classList.contains('menu-open'));
+  });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) open(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') open(false); });
+  window.addEventListener('resize', function(){ if (innerWidth > 900) open(false); });
+
+  burger.dataset.csLabel = burger.getAttribute('aria-label');
+  function label(){
+    burger.setAttribute('aria-label',
+      document.documentElement.lang === 'en' ? burger.dataset.enLabel : burger.dataset.csLabel);
+  }
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </body>
