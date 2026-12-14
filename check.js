@@ -6,7 +6,7 @@
  * Vrátí 0 když je vše v pořádku, 1 když něco neprošlo.
  *
  * Hlídá věci, které už jednou byly rozbité. Každá položka tu je proto,
- * že se reálně stala — ne proto, že by se teoreticky stát mohla.
+ * že se reálně stala. ne proto, že by se teoreticky stát mohla.
  */
 
 const { chromium } = require('playwright');
@@ -47,7 +47,7 @@ function kontrolaSouboru() {
   rozbite.length ? fail('odkazy a soubory', rozbite.slice(0, 8).join(', '))
                  : ok('odkazy a soubory', 'všechny cíle existují');
 
-  // písmo hostujeme sami — žádné volání na Google
+  // písmo hostujeme sami. žádné volání na Google
   const google = Object.entries(html).filter(([, s]) => s.includes('fonts.googleapis'));
   google.length ? fail('písmo', 'volá Google Fonts: ' + google.map(([p]) => p).join(', '))
                 : ok('písmo', 'Montserrat se tahá z našich assetů');
@@ -57,6 +57,16 @@ function kontrolaSouboru() {
     /<(?:h[1-6]|p|li)[^>]*>\s*\[/.test(s));
   zavorky.length ? fail('placeholdery', 'hranaté závorky v textu: ' + zavorky.map(([p]) => p).join(', '))
                  : ok('placeholdery', 'žádné rozpracované texty');
+
+  // dlouhé pomlčky na web nepatří, čeština je nepoužívá
+  const EM = String.fromCharCode(0x2014);
+  const pomlcky = [];
+  for (const [p, s] of Object.entries(html)) {
+    const n = s.split(EM).length - 1;
+    if (n) pomlcky.push(`${p}: ${n}×`);
+  }
+  pomlcky.length ? fail('dlouhé pomlčky', pomlcky.join(', '))
+                 : ok('dlouhé pomlčky', 'žádná na webu není');
 
   // meta tagy pro sdílení
   const bezMeta = Object.entries(html).filter(([, s]) =>
@@ -253,7 +263,7 @@ async function kontrolaJazyka(browser) {
   for (const p of PAGES) {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     await page.goto(url(p)); await page.waitForTimeout(900);
-    // šipka je na titulce holý <span>, na podstránkách <span class="ar"> — počítáme znak
+    // šipka je na titulce holý <span>, na podstránkách <span class="ar">. počítáme znak
     const spocti = () => page.evaluate(() =>
       [...document.querySelectorAll('.btn')].map(
         (e) => (e.textContent.match(/→/g) || []).length));
@@ -306,6 +316,6 @@ async function kontrolaJazyka(browser) {
   const pozor = results.filter((r) => r.stav === 'pozor');
   console.log('');
   console.log(`${results.length} kontrol za ${((Date.now() - zacatek) / 1000).toFixed(1)} s` +
-    ` — ${chyby.length} chyb, ${pozor.length} upozornění`);
+    `. ${chyby.length} chyb, ${pozor.length} upozornění`);
   process.exit(chyby.length ? 1 : 0);
 })();

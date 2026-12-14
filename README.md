@@ -1,4 +1,4 @@
-# COCUMA HI/RES — web
+# COCUMA HI/RES, web
 
 Statický web, běží na Netlify: https://cocuma-hires.cz
 
@@ -13,10 +13,12 @@ Otevři stránku níž, klikni na tužtičku, přepiš text **mezi** značkami
 | `zazitek.html` | Zážitek |
 | `proc-hires.html` | Proč HI/RES |
 | `value-based-recruitment.html` | Value-based recruitment |
-| `jak-pracujeme.html` | Jak pracujeme — zatím kostra |
-| `kdo-jsme.html` | Kdo jsme — zatím kostra |
+| `jak-pracujeme.html` | Jak pracujeme |
+| `kdo-jsme.html` | Kdo jsme |
+| `kontakt.html` | Kontakt (formulář jde přes Netlify Forms) |
+| `dekujeme.html` | poděkování po odeslání formuláře |
 
-Obrázky jsou v `assets/`, názvy souborů jsou otisky obsahu — neměň je,
+Obrázky jsou v `assets/`, názvy souborů jsou otisky obsahu, neměň je,
 jen přidávej nové a přepiš odkaz v HTML.
 
 ## Dvě jazykové verze
@@ -29,7 +31,7 @@ Každý text je na stránce dvakrát. Česky mezi značkami, anglicky v atributu
 ```
 
 Když měníš český text, změň i `data-en`, jinak se přepínač CS/EN rozejde.
-Na titulce je to obráceně — anglicky mezi značkami, česky v `data-cs`.
+Na titulce je to obráceně: anglicky mezi značkami, česky v `data-cs`.
 
 ## Kontrola před nasazením
 
@@ -38,14 +40,15 @@ node check.js
 ```
 
 Projede všech osm stránek v headless prohlížeči (desktop i mobil), asi minutu
-a půl. Skončí s kódem 0 když je vše v pořádku, 1 když něco neprošlo — dá se
+a půl. Skončí s kódem 0 když je vše v pořádku, 1 když něco neprošlo, dá se
 tedy pověsit i do CI.
 
 Nehlídá, jestli je web hezký. Hlídá věci, které už jednou byly rozbité a nikdo
 si toho nevšiml: tlačítka na Proč HI/RES musí ležet ve vodě, menu na mobilu se
 musí nejen otevřít, ale odkazy v něm musí být doopravdy vidět a klikatelné,
 přepnutí CS → EN → CS musí vrátit přesně původní text, u tlačítek musí zůstat
-právě jedna šipka, nic nesmí přetékat do stran a písmo se nesmí tahat z Googlu.
+právě jedna šipka, nikde nesmí být dlouhá pomlčka, nic nesmí přetékat do stran
+a písmo se nesmí tahat z Googlu.
 
 Když se přidá nová stránka, patří do pole `PAGES` na začátku skriptu.
 
@@ -63,3 +66,8 @@ NODE_PATH=/opt/npm-tools/node_modules node check.js
 - role Martina se liší mezi Kontaktem a stránkou Kdo jsme
 - „Jak pracujeme" není v horním menu
 - repozitář je veřejný, dá se přepnout na Private
+
+## Psaní textů
+
+Žádné dlouhé pomlčky (—). Čeština je nepoužívá, místo nich patří tečka
+nebo čárka. `check.js` to hlídá.
