@@ -55,7 +55,10 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.04;margin:0}
 
 /* ---------- nav ---------- */
-.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+/* lišta cestuje se stránkou, stín se objeví až po odscrollování */
+.nav{position:sticky;top:0;z-index:70;background:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px;transition:box-shadow .25s ease}
+body.scrolled .nav{box-shadow:0 1px 0 rgba(17,17,17,.055),0 10px 24px -14px rgba(17,17,17,.3)}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 .logo img{width:clamp(150px,13vw,196px)}
 .nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
 .nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
@@ -408,10 +411,11 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
       </div>
       <h3>Jakub Štika</h3>
       <p class="role" data-en="Senior First Contact Officer">Senior First Contact Officer</p>
-      <p data-en="Jakub Štika came to COCUMA HI/RES from a sales role at a technology company. A sentence that rather sums up his background.">Jakub Štika přišel do COCUMA HI/RES z obchodní role v technologické firmě. A tato věta tak trochu definuje jeho background.</p>
-      <p data-en="His strength is finding the people in his network who are already turning a career change over in their heads, and knowing how to offer them a way forward.">Jeho silnou stránkou je schopnost najít ve své síti lidi, kteří mají v hlavě kariérní změnu, a těm umět nabídnout cestu.</p>
-      <p data-en="Looking for ways through and trying out ideas, some of which worked better, some less, and some of course not at all. But trying things and looking for solutions is the right way to go in a healthy environment.">Hledat cesty a vyzkoušet si nápady, z nichž některé fungovaly více, jiné méně a některé samozřejmě vůbec, ale zkoušet a hledat řešení je správná cesta ve zdravém prostředí.</p>
-    </article>
+      <p data-en="It matters a great deal to me that the conversation is human from the very first moment. A person is not a two-page CV. Their story deserves respect, regard and an open mind. I enjoy finding the place where someone&#x27;s own path crosses the story of a company. My job is to be there at the start of that meeting, to stand carefully on both sides and give both stories the care they deserve.">Velmi mi záleží na tom, aby komunikace od první chvíle byla především lidská. Člověk není dvoustránkový životopis. K jeho příběhu je potřeba přistupovat s respektem, úctou a otevřenou myslí. Baví mě poznávat, kde se osobní cesta člověka protíná s příběhem firmy. Mým úkolem je být na začátku takového setkání, citlivě stát na obou stranách a oběma příběhům věnovat zaslouženou péči.</p>
+      <p data-en="At HI/RES I look for people and I am the one with them at first contact. I enjoy the discovery itself, that every project shows me new connections and that there is always something new I need to learn. I value plain, honest conversations with inspiring people who keep perspective.">V HI/RES se věnuji vyhledávání lidí a jsem s nimi při prvním kontaktu. Baví mě samotné objevování, že s každým projektem nacházím nové souvislosti a stále se potřebuji něco nového učit. Velice si vážím obyčejných upřímných rozhovorů s inspirativními lidmi, kteří mají nadhled.</p>
+      <p data-en="Twenty years ago I started out in executive search, and even then I saw real meaning in this work. Fate took me into sales, which taught me how important it is to stand firmly on the client&#x27;s side and on the company&#x27;s side at once. Without that it is hard to build a good, long-term relationship.">Před dvaceti lety jsem začínal v executive search a už tehdy jsem v této práci viděl velký smysl. Osud mě ale přivedl do obchodu, který mě naučil, jak důležité je stát pevně jak na straně klienta, tak na straně firmy. Bez toho lze jen těžko vybudovat kvalitní a dlouhodobý vztah.</p>
+      <p data-en="A few years ago the circle closed. At COCUMA HI/RES I was given the chance to return to the work I started with. Finding the right people in high resolution.">Před pár lety se kruh uzavřel. V COCUMA HI/RES jsem dostal možnost vrátit se k práci, ve které jsem začínal. Hledat ty správné lidi ve vysokém rozlišení.</p>
+</article>
 
   </div>
 </section>
@@ -422,6 +426,13 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
 </section>
 
 <script>
+// stín pod lištou, jakmile se stránka pohne
+(function(){
+  var b = document.body;
+  function sync(){ b.classList.toggle('scrolled', window.scrollY > 4); }
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+})();
 (function(){
   var swap = [].slice.call(document.querySelectorAll('[data-en]'));
   swap.forEach(function(el){

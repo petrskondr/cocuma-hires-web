@@ -121,6 +121,32 @@ async function kontrolaDesktop(browser) {
   burgerVidet.length ? fail('hamburger', 'na desktopu vidět: ' + burgerVidet.map(([p]) => p).join(', '))
                      : ok('hamburger', 'na desktopu schovaný');
 
+  // lišta musí cestovat se stránkou a zůstat nad obsahem
+  const neletí = [];
+  for (const p of PAGES) {
+    const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+    await page.goto(url(p)); await page.waitForTimeout(1000);
+    await page.evaluate(() => window.scrollTo(0, 1400)); await page.waitForTimeout(600);
+    const r = await page.evaluate(() => {
+      const n = document.querySelector('.nav');
+      const bb = n.getBoundingClientRect();
+      const a = n.querySelector('ul a').getBoundingClientRect();
+      const nahore = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2);
+      return {
+        top: Math.round(bb.top),
+        klikatelny: !!(nahore && nahore.closest('.nav')),
+        stin: getComputedStyle(n).boxShadow !== 'none',
+        kratka: document.documentElement.scrollHeight <= innerHeight + 10,
+      };
+    });
+    if (r.top !== 0 || !r.klikatelny) neletí.push(`${p}: ${JSON.stringify(r)}`);
+    // na dlouhé stránce musí být po odscrollování vidět stín (titulka ho nemá záměrně)
+    if (!r.kratka && p !== 'index' && !r.stin) neletí.push(`${p}: chybí stín po scrollu`);
+    await page.close();
+  }
+  neletí.length ? fail('plovoucí lišta', neletí.join(' | '))
+                : ok('plovoucí lišta', 'drží nahoře, odkazy klikatelné, stín po scrollu');
+
   // Proč HI/RES: tlačítka musí ležet ve vodě, hladina je v 61,3 % výšky obrazu
   for (const w of [1280, 1600]) {
     const page = await browser.newPage({ viewport: { width: w, height: 1000 } });

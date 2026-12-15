@@ -57,7 +57,10 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:0}
 
 /* ---------- nav ---------- */
-.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px}
+/* lišta cestuje se stránkou, stín se objeví až po odscrollování */
+.nav{position:sticky;top:0;z-index:70;background:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--gut) 16px;transition:box-shadow .25s ease}
+body.scrolled .nav{box-shadow:0 1px 0 rgba(17,17,17,.055),0 10px 24px -14px rgba(17,17,17,.3)}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 .logo img{width:clamp(150px,13vw,196px)}
 .nav ul{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);list-style:none;margin:0;padding:0}
 .nav a{text-decoration:none;font-weight:700;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:.1em;text-transform:uppercase;padding-bottom:7px;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
@@ -517,6 +520,13 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
 </section>
 
 <script>
+// stín pod lištou, jakmile se stránka pohne
+(function(){
+  var b = document.body;
+  function sync(){ b.classList.toggle('scrolled', window.scrollY > 4); }
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+})();
 (function(){
   var swap = [].slice.call(document.querySelectorAll('[data-en]'));
   swap.forEach(function(el){
