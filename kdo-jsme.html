@@ -207,11 +207,9 @@ h1{max-width:min(50%,760px)}
 .srow.lead{display:grid;grid-template-columns:1fr;align-items:start}
 .srow.lead > *{grid-area:1/1}
 .srow.lead .sp{width:64%;margin-right:auto;z-index:1}
-.srow.lead .sp::before{
-  inset:var(--off) 0 calc(-1 * var(--off)) 0;
-  -webkit-mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
-          mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
-}
+/* highlight fotka oranžový podklad nemá. Fotka má prolnutý pravý okraj,
+   takže by jí oranžová prosvítala skrz a obarvila ji */
+.srow.lead .sp::before{content:none}
 .srow.lead .sp img{
   border-radius:0 12px 12px 0;
   -webkit-mask-image:linear-gradient(to right,#000 0,#000 34%,rgba(0,0,0,.4) 66%,transparent 100%);
