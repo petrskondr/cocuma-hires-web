@@ -235,8 +235,14 @@ h1{max-width:min(50%,760px)}
 .srow.pr .st{padding:clamp(4px,.6vw,12px) 0 0 var(--gut)}
 .srow.pl .sp img{border-radius:0 12px 12px 0}
 .srow.pr .sp img{border-radius:12px 0 0 12px}
-.srow.pl .sp::before{inset:var(--off) calc(-1 * var(--off)) calc(-1 * var(--off)) var(--off)}
-.srow.pr .sp::before{inset:var(--off) var(--off) calc(-1 * var(--off)) calc(-1 * var(--off))}
+/* Oranžová vybíhá z rohu, který míří dovnitř stránky, a po obou ramenech
+   se vytrácí. Plná je jen u rohu, takže pod fotkou nikde neprosvítá. */
+.srow.pl .sp::before{inset:var(--off) calc(-1 * var(--off)) calc(-1 * var(--off)) var(--off);
+  background:radial-gradient(72% 76% at 100% 100%,
+    rgba(251,106,44,1) 0,rgba(251,106,44,.95) 22%,rgba(251,106,44,0) 100%)}
+.srow.pr .sp::before{inset:var(--off) var(--off) calc(-1 * var(--off)) calc(-1 * var(--off));
+  background:radial-gradient(72% 76% at 0 100%,
+    rgba(251,106,44,1) 0,rgba(251,106,44,.95) 22%,rgba(251,106,44,0) 100%)}
 
 @media (max-width:1000px){
   .srow.lead{grid-template-columns:1fr}
