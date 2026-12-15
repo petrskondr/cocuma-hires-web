@@ -84,7 +84,6 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,790px)}
           mask-image:linear-gradient(to bottom,#000 0,#000 56%,rgba(0,0,0,.86) 70%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.16) 94%,transparent 100%);
 }
 .rule{display:flex;align-items:center;margin-top:clamp(18px,2.4vw,42px)}
-.rule span{display:block;flex:1;height:1px;background:var(--rule)}
 
 .story{margin-top:clamp(24px,3vw,52px)}
 .story article + article{margin-top:clamp(26px,3.2vw,58px)}
@@ -99,8 +98,7 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,790px)}
 /* ---------- the run of the engagement ---------- */
 .phases{padding:clamp(42px,5.2vw,88px) var(--gut) clamp(10px,1.4vw,24px)}
 .phases h2,.split h2,.out h2{font-size:clamp(22px,2.85vw,44px);margin-bottom:clamp(26px,3.2vw,56px);max-width:22ch}
-.phase{display:grid;grid-template-columns:clamp(96px,11vw,172px) minmax(0,1fr);gap:clamp(18px,3vw,56px);border-top:1px solid var(--rule);padding:clamp(22px,2.8vw,46px) 0}
-.phase:last-child{border-bottom:1px solid var(--rule)}
+.phase{display:grid;grid-template-columns:clamp(96px,11vw,172px) minmax(0,1fr);gap:clamp(18px,3vw,56px);padding:clamp(22px,2.8vw,46px) 0}
 .phase .no{font-weight:900;letter-spacing:-.03em;line-height:.88;font-size:clamp(34px,4.6vw,76px);color:var(--orange)}
 .phase .when{display:block;margin-top:.7em;font-size:clamp(10px,.8vw,12px);letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted)}
 .phase h3{font-size:clamp(17px,2.05vw,32px);margin-bottom:.55em;max-width:24ch}
@@ -113,7 +111,7 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,790px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.4vw,88px)}
 .two h3{font-size:clamp(17px,2.05vw,32px);margin-bottom:.85em}
 .two ul{margin:0;padding:0;list-style:none}
-.two li{font-size:clamp(13px,1.03vw,16.5px);line-height:1.6;color:var(--muted);padding:.75em 0 .75em 26px;border-top:1px solid var(--rule);position:relative}
+.two li{font-size:clamp(13px,1.03vw,16.5px);line-height:1.6;color:var(--muted);padding:.75em 0 .75em 26px;position:relative}
 .two li:first-child{border-top:0;padding-top:0}
 .two li::before{content:"";position:absolute;left:0;top:1.02em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
 .two li:first-child::before{top:.3em}
@@ -121,7 +119,7 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(52%,790px)}
 
 /* ---------- what you get ---------- */
 .out{padding:clamp(10px,1.4vw,22px) var(--gut) clamp(46px,5.6vw,96px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,56px);border-top:1px solid var(--rule);padding-top:clamp(26px,3.2vw,52px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,56px);padding-top:clamp(26px,3.2vw,52px)}
 .cards h3{font-size:clamp(16px,1.65vw,25px);margin:1.1em 0 .5em}
 .cards p{margin:0;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.6;color:var(--muted)}
 

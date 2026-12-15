@@ -88,7 +88,7 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(56%,900px)}
 .band h2{font-size:clamp(21px,2.5vw,39px);margin-bottom:clamp(18px,2.2vw,38px)}
 .lede{margin:-.9em 0 clamp(20px,2.4vw,40px);font-size:clamp(13px,1.05vw,17px);line-height:1.6;color:#232020;max-width:60ch}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,58px)}
-.three > * + *{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,58px)}
+.three > * + *{padding-left:clamp(20px,3vw,58px)}
 .three h3{font-size:clamp(15px,1.55vw,24px);margin-bottom:.6em}
 .why .three > * + *{border-left:0;padding-left:0}
 .why figure{margin:0 0 clamp(10px,1.2vw,20px)}
@@ -106,12 +106,15 @@ h1{font-size:clamp(28px,4.55vw,74px);max-width:min(56%,900px)}
 .btn{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,26px);padding:.95em 1.7em;border-radius:999px;border:1.5px solid var(--orange);background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:clamp(9.5px,.75vw,12px);letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,border-color .18s}
 .btn .ar{font-size:1.3em;line-height:0}
 .btn:hover{transform:translateY(-2px);background:#E85B1E;border-color:#E85B1E}
+.btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.midcta{padding:0 var(--gut) clamp(34px,4.4vw,74px)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .three{grid-template-columns:1fr;gap:22px}
-  .three > * + *{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
+  .three > * + *{border-left:0;padding-left:0;padding-top:22px}
 }
 @media (max-width:860px){
   :root{--gut:20px}
@@ -148,7 +151,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .band h3{font-size:clamp(16px,1.65vw,25px)}
 
 /* --- reference: stejný formát jako lidé na Kdo jsme, posouvané šipkami --- */
-.refs{padding:clamp(40px,5vw,88px) 0 clamp(46px,5.6vw,96px);border-top:1px solid var(--rule)}
+.refs{padding:clamp(40px,5vw,88px) 0 clamp(46px,5.6vw,96px)}
 .refhead{display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:0 var(--gut);margin-bottom:clamp(26px,3vw,52px)}
 .refs h2{font-size:clamp(22px,2.85vw,44px);margin:0}
@@ -311,6 +314,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45de
       <p data-en="You can rely on what we recommend. If the engagement with a recommended candidate doesn't work out as expected, we'll sort it quickly and fairly.">Na naše doporučení se můžete spolehnout. V případě, že spolupráce s doporučeným kandidátem nefunguje podle očekávání, postaráme se o rychlé a férové řešení.</p>
     </article>
   </div>
+</section>
+
+<section class="midcta">
+  <a class="btn line" href="jak-pracujeme.html" data-en="How we work">Jak pracujeme<span class="ar" aria-hidden="true">&rarr;</span></a>
 </section>
 
 <section class="refs">

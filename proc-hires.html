@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .band{background:var(--paper);padding:clamp(40px,5vw,86px) var(--gut)}
 .ask{font-size:clamp(26px,4.15vw,66px);max-width:none}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,76px);margin-top:clamp(26px,3.2vw,56px)}
-.answers > div + div{border-left:1px solid var(--rule);padding-left:clamp(26px,4vw,76px)}
+.answers > div + div{padding-left:clamp(26px,4vw,76px)}
 .answers h3{margin:0 0 .55em;font-size:clamp(16px,1.55vw,25px);letter-spacing:-.025em}
 .answers p{margin:0;font-size:clamp(12.5px,1vw,16px);line-height:1.6;color:var(--muted);max-width:50ch;font-weight:500}
 .answers p.accent{color:var(--orange);font-weight:600}
@@ -116,12 +116,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* ---------- resolution ---------- */
 .res{background:var(--paper);padding:0 var(--gut) clamp(46px,5.6vw,92px)}
-.res .grid{display:grid;grid-template-columns:1.08fr auto 1.1fr;gap:clamp(20px,3vw,54px);align-items:start;border-top:1px solid var(--rule);padding-top:clamp(28px,3.2vw,56px)}
+.res .grid{display:grid;grid-template-columns:1.08fr auto 1.1fr;gap:clamp(20px,3vw,54px);align-items:start;padding-top:clamp(28px,3.2vw,56px)}
 .res h2{margin:0 0 .55em;font-size:clamp(22px,2.5vw,40px)}
 .res .hi h2{color:var(--deep)}
 .res p{margin:0 0 1em;font-size:clamp(12px,.95vw,15.5px);line-height:1.6;color:var(--muted);max-width:50ch;font-weight:500}
 .res p:last-child{margin:0}
-.res .hi{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,54px)}
+.res .hi{padding-left:clamp(20px,3vw,54px)}
 .compare{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,22px);padding-top:clamp(6px,1vw,18px)}
 .compare figure{margin:0;text-align:center;width:clamp(96px,8.6vw,130px)}
 .compare img{border-radius:9px;width:100%}
@@ -136,7 +136,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 @media (max-width:1100px){
   .cards{grid-template-columns:repeat(3,1fr);gap:18px}
   .res .grid{grid-template-columns:1fr;gap:26px}
-  .res .hi{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:26px}
+  .res .hi{border-left:0;padding-left:0;padding-top:26px}
 }
 @media (max-width:860px){
   :root{--gut:20px}
@@ -151,7 +151,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
   .legend li.up{color:var(--orange)}
   .ask{font-size:30px}
   .answers{grid-template-columns:1fr;gap:22px}
-  .answers > div + div{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:22px}
+  .answers > div + div{border-left:0;padding-left:0;padding-top:22px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .foot{flex-direction:column;align-items:flex-start}
 }
@@ -183,7 +183,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .res .compare{grid-column:2;grid-row:1 / span 2;align-self:center}
 .res .compare figure{width:clamp(120px,11.5vw,180px)}
 .res p{max-width:58ch}
-.res .hi{grid-column:1;grid-row:2;border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:clamp(20px,2.4vw,40px)}
+.res .hi{grid-column:1;grid-row:2;border-left:0;padding-left:0;padding-top:clamp(20px,2.4vw,40px)}
 @media (max-width:900px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .res .grid{grid-template-columns:1fr}
@@ -235,7 +235,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .hero .btn.line{background:#fff}
 
 /* --- reference: stejný formát jako lidé na Kdo jsme, posouvané šipkami --- */
-.refs{padding:clamp(40px,5vw,88px) 0 clamp(46px,5.6vw,96px);border-top:1px solid var(--rule)}
+.refs{padding:clamp(40px,5vw,88px) 0 clamp(46px,5.6vw,96px)}
 .refhead{display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:0 var(--gut);margin-bottom:clamp(26px,3vw,52px)}
 .refs h2{font-size:clamp(22px,2.85vw,44px);margin:0}
