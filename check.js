@@ -74,6 +74,93 @@ function kontrolaSouboru() {
   bezMeta.length ? fail('meta tagy', 'chybí og/canonical/description: ' + bezMeta.map(([p]) => p).join(', '))
                  : ok('meta tagy', 'všech 8 stránek má title, popis, canonical i náhled');
 
+  // --- viditelnost pro AI a vyhledávače ---
+
+  // robots.txt nesmí nikoho z nich blokovat a musí ukazovat na sitemapu
+  const ROBOTI = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User',
+                  'PerplexityBot', 'GPTBot', 'ClaudeBot', 'Google-Extended'];
+  const rPath = path.join(ROOT, 'robots.txt');
+  if (!fs.existsSync(rPath)) {
+    fail('robots.txt', 'soubor chybí');
+  } else {
+    const r = fs.readFileSync(rPath, 'utf8');
+    // rozpad na skupiny: User-agent řádky a pravidla pod nimi
+    const skupiny = [];
+    let akt = null;
+    for (const radek of r.split('\n').map((x) => x.replace(/#.*/, '').trim()).filter(Boolean)) {
+      const ua = radek.match(/^User-agent:\s*(.+)$/i);
+      if (ua) {
+        if (!akt || akt.pravidla.length) { akt = { agenti: [], pravidla: [] }; skupiny.push(akt); }
+        akt.agenti.push(ua[1].trim());
+      } else if (akt) {
+        akt.pravidla.push(radek);
+      }
+    }
+    const zablokovani = ROBOTI.filter((bot) => {
+      const g = skupiny.find((x) => x.agenti.some((a) => a.toLowerCase() === bot.toLowerCase()))
+             || skupiny.find((x) => x.agenti.includes('*'));
+      return g && g.pravidla.some((p) => /^Disallow:\s*\/\s*$/i.test(p));
+    });
+    const dveHvezdicky = skupiny.filter((g) => g.agenti.includes('*')).length > 1;
+    if (zablokovani.length) fail('robots.txt', 'blokuje: ' + zablokovani.join(', '));
+    else if (dveHvezdicky) fail('robots.txt', 'dvě skupiny User-agent: *, roboti použijí jen jednu');
+    else if (!/^Sitemap:\s*https?:\/\//im.test(r)) fail('robots.txt', 'chybí odkaz na sitemapu');
+    else ok('robots.txt', `${skupiny.length} skupin, žádný AI robot zablokovaný`);
+  }
+
+  // sitemapa musí být platné XML a každá adresa musí existovat na disku
+  const sPath = path.join(ROOT, 'sitemap.xml');
+  if (!fs.existsSync(sPath)) {
+    fail('sitemap.xml', 'soubor chybí');
+  } else {
+    const sm = fs.readFileSync(sPath, 'utf8');
+    const adresy = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const chybne = adresy.filter((u) => {
+      const cesta = u.replace(/^https?:\/\/[^/]+\//, '') || 'index.html';
+      return !fs.existsSync(path.join(ROOT, cesta));
+    });
+    const neni = PAGES.filter((p) => p !== 'dekujeme' &&
+      !adresy.some((u) => u.endsWith('/' + p + '.html') || (p === 'index' && /\/$/.test(u))));
+    if (!adresy.length) fail('sitemap.xml', 'neobsahuje žádnou adresu');
+    else if (chybne.length) fail('sitemap.xml', 'adresa bez souboru: ' + chybne.join(', '));
+    else if (neni.length) fail('sitemap.xml', 'chybí stránky: ' + neni.join(', '));
+    else ok('sitemap.xml', `${adresy.length} adres, všechny existují`);
+  }
+
+  // strukturovaná data: platný JSON a povinné uzly
+  const ldChyby = [];
+  for (const [p, s] of Object.entries(html)) {
+    if (p === 'dekujeme') continue;
+    const m = s.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!m) { ldChyby.push(`${p}: chybí`); continue; }
+    let data;
+    try { data = JSON.parse(m[1]); } catch (e) { ldChyby.push(`${p}: neplatný JSON`); continue; }
+    const graf = data['@graph'] || [data];
+    const typy = graf.flatMap((n) => [].concat(n['@type'] || []));
+    if (!typy.includes('Organization')) ldChyby.push(`${p}: chybí Organization`);
+    if (!typy.some((t) => /Page$/.test(t))) ldChyby.push(`${p}: chybí uzel stránky`);
+    // odkazy @id musí někam ukazovat v rámci téhož grafu
+    const idcka = new Set(graf.map((n) => n['@id']).filter(Boolean));
+    const visi = JSON.stringify(graf).match(/"@id":"([^"]+)"/g) || [];
+    for (const v of new Set(visi.map((x) => x.slice(7, -1)))) {
+      if (!idcka.has(v)) ldChyby.push(`${p}: odkaz na neexistující ${v}`);
+    }
+  }
+  ldChyby.length ? fail('strukturovaná data', ldChyby.slice(0, 4).join(' | '))
+                 : ok('strukturovaná data', 'platný JSON-LD na všech veřejných stránkách');
+
+  // titulka musí mít český text přímo v HTML, ne až po spuštění JS
+  const idx = html['index'] || '';
+  if (idx.includes('data-cs=')) {
+    fail('jazyk titulky', 'v HTML je angličtina, čeština až v data-cs');
+  } else {
+    const telo = idx.slice(idx.indexOf('<body')).replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+                    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    /[ěščřžýáíéůúňť]/i.test(telo)
+      ? ok('jazyk titulky', `v HTML je čeština (${telo.length} znaků textu)`)
+      : fail('jazyk titulky', 'v HTML není český text');
+  }
+
   // formulář na kontaktu
   const k = html['kontakt'] || '';
   (k.includes('data-netlify="true"') && k.includes('name="form-name"') && k.includes('netlify-honeypot'))

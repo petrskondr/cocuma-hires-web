@@ -1,0 +1,59 @@
+# COCUMA HI/RES — cocuma-hires.cz
+# Celý web je veřejný. Nic tu neblokujeme, protože zablokovaný robot
+# znamená nulovou viditelnost na té platformě.
+# Stránka dekujeme.html je jen potvrzení po odeslání formuláře.
+# Do výsledků nepatří, ale neblokujeme ji tady: má v sobě noindex
+# a robot ho musí mít možnost přečíst. Zákaz v robots.txt by mu
+# v tom zabránil a stránka by se mohla objevit bez popisku.
+
+User-agent: *
+Allow: /
+
+# --- Roboti, kteří obsluhují vyhledávání v AI asistentech ---
+# Na těchhle závisí, jestli vás ChatGPT, Claude nebo Perplexity odcitují.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# --- Roboti, kteří sbírají data pro modely ---
+# Pustit je je volba. Znalost značky uvnitř modelu vás může vytáhnout
+# i tam, kde se zrovna nehledá na webu. Zakázat je stačí přepsat
+# Allow na Disallow, nic jiného se dělat nemusí.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://cocuma-hires.cz/sitemap.xml

@@ -67,6 +67,18 @@ NODE_PATH=/opt/npm-tools/node_modules node check.js
 - „Jak pracujeme" není v horním menu
 - repozitář je veřejný, dá se přepnout na Private
 
+## Viditelnost pro vyhledávače a AI
+
+- `robots.txt` výslovně pouští vyhledávací i trénovací roboty. Nic neblokuje.
+- `sitemap.xml` obsahuje 7 veřejných stránek, `dekujeme.html` v ní záměrně není
+  a má místo toho `noindex`.
+- Každá veřejná stránka nese JSON-LD graf: Organization, WebSite a uzel stránky.
+  `jak-pracujeme.html` navíc Service, `kdo-jsme.html` tři Person.
+- Titulka má český text přímo v HTML, angličtina je v `data-en` jako jinde.
+  Nikdy to neotáčej zpátky, roboti atributy nečtou.
+
+`check.js` hlídá všechno z tohohle seznamu.
+
 ## Psaní textů
 
 Žádné dlouhé pomlčky (—). Čeština je nepoužívá, místo nich patří tečka
